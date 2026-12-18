@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Lancé depuis main, on compile la branche app-store (où se trouve le projet iOS)
+          ref: ${{ github.ref_name == 'main' && 'app-store' || github.ref_name }}
 
       - uses: actions/setup-node@v5
         with:
