@@ -14,6 +14,12 @@ Application web autonome (PWA) : accueil, religion, habitudes, calendriers, bila
 
 La première ouverture du site nécessite Internet pour charger l'application. Les fichiers de l'application peuvent ensuite fonctionner hors connexion grâce au service worker, après mise en cache. L'application garde son historique sur **l'appareil et le navigateur utilisés** : un autre téléphone ou navigateur ne voit pas automatiquement les mêmes données.
 
+## App iPhone (App Store)
+
+Le même code sert aussi à construire une app iOS avec Capacitor : widgets d'écran d'accueil et d'écran verrouillé avec le bilan, rappels (adhkar, Coran, journée, vendredi), copie automatique des données, export par la feuille de partage, vibrations. L'app n'affiche pas d'horaires de prière : chacun garde sa méthode ou son app d'horaires habituelle. La version web ci-dessus ne change pas.
+
+Tout est expliqué pas à pas dans [APP_STORE.md](APP_STORE.md), y compris la compilation sans Mac via GitHub Actions.
+
 ## Sauvegarder ses données
 
 Dans la roue dentée (Paramètres) :

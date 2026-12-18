@@ -1,0 +1,10 @@
+{
+  "appId": "com.istiqama.quotidien",
+  "appName": "Istiqama",
+  "webDir": "www",
+  "backgroundColor": "#0c1511",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0c1511"
+  }
+}

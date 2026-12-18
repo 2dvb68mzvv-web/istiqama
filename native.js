@@ -1,0 +1,162 @@
+/* Istiqama — couche native iOS (Capacitor).
+   Ce fichier n'est chargé que dans l'app iOS (voir scripts/build-www.mjs).
+   Sur le site web, window.IstiqamaNative n'existe pas et app.js garde son comportement d'origine. */
+'use strict';
+(function () {
+  const cap = window.Capacitor;
+  if (!cap || typeof cap.isNativePlatform !== 'function' || !cap.isNativePlatform()) return;
+  const plugin = name => cap.registerPlugin(name);
+  const LocalNotifications = plugin('LocalNotifications');
+  const Haptics = plugin('Haptics');
+  const Filesystem = plugin('Filesystem');
+  const Share = plugin('Share');
+  const App = plugin('App');
+  const WidgetBridge = plugin('WidgetBridge'); // plugin local de l'app (ios/App/App/WidgetBridgePlugin.swift)
+
+  const MIRROR = { path: 'istiqama/donnees.json', directory: 'LIBRARY' };
+  // Identifiants : rappels répétés fixes, rappels datés = base + numéro du jour (tout est reprogrammé à chaque fois)
+  const IDS = { friday: 2, morning: 3, eveningAdhkar: 4, quranBase: 100, journalBase: 200 };
+  const DAYS_AHEAD = 21; // 3 + 2×21 = 45 notifications au plus (iOS en garde 64)
+
+  let mirrorTimer = null, mirrorPending = null, lastSignature = '', lastStatus = null, widgetTimer = null, lastWidget = '';
+
+  // ---------- Vibrations ----------
+  function haptic(kind) {
+    try {
+      if (kind === 'success') Haptics.notification({ type: 'SUCCESS' });
+      else Haptics.impact({ style: 'LIGHT' });
+    } catch (e) { /* sans effet si indisponible */ }
+  }
+
+  // ---------- Copie automatique des données (dossier Library de l'app, inclus dans la sauvegarde iCloud de l'iPhone) ----------
+  async function writeMirror(snapshot) {
+    await Filesystem.writeFile({ ...MIRROR, data: JSON.stringify(snapshot), encoding: 'utf8', recursive: true });
+  }
+  function saveMirror(snapshot) {
+    mirrorPending = snapshot;
+    clearTimeout(mirrorTimer);
+    mirrorTimer = setTimeout(flushMirror, 400);
+  }
+  async function flushMirror() {
+    clearTimeout(mirrorTimer);
+    const snap = mirrorPending; mirrorPending = null;
+    if (!snap) return;
+    try { await writeMirror(snap); } catch (e) { console.warn('Copie automatique impossible', e); }
+  }
+  async function loadMirror() {
+    try {
+      const r = await Filesystem.readFile({ ...MIRROR, encoding: 'utf8' });
+      return typeof r.data === 'string' ? JSON.parse(r.data) : null;
+    } catch (e) { return null; }
+  }
+
+  // ---------- Export : fichier JSON + feuille de partage iOS ----------
+  async function shareBackup(filename, content) {
+    const written = await Filesystem.writeFile({ path: filename, data: content, directory: 'CACHE', encoding: 'utf8' });
+    try {
+      await Share.share({ title: 'Sauvegarde Istiqama', files: [written.uri], dialogTitle: 'Enregistrer la sauvegarde' });
+      return true;
+    } catch (e) {
+      if (/cancel/i.test(String(e?.message || e))) return false; // partage annulé
+      throw e;
+    }
+  }
+
+  // ---------- Notifications ----------
+  async function permission(request) {
+    try {
+      let p = await LocalNotifications.checkPermissions();
+      if (p.display === 'granted') return 'granted';
+      if (request && p.display !== 'denied') p = await LocalNotifications.requestPermissions();
+      return p.display;
+    } catch (e) { return 'denied'; }
+  }
+
+  const hm = t => (/^\d{2}:\d{2}$/.test(t || '') ? t.split(':').map(Number) : null);
+
+  // ctx : ce qui est déjà noté aujourd'hui { quranPages, prayerCount, done, total }, fourni par app.js
+  function buildPlan(state, ctx = {}, now = new Date()) {
+    const n = state.settings.notif || {};
+    const out = [];
+    let t;
+    const repeat = (id, on, title, body, tab) => out.push({ id, title, body, schedule: { on, allowWhileIdle: true }, extra: { tab } });
+    if (n.morning && (t = hm(n.morningTime))) repeat(IDS.morning, { hour: t[0], minute: t[1] }, 'Adhkar du matin 🌅', 'Prends quelques minutes pour tes adhkar du matin.', 'religion');
+    if (n.eveningAdhkar && (t = hm(n.eveningAdhkarTime))) repeat(IDS.eveningAdhkar, { hour: t[0], minute: t[1] }, 'Adhkar du soir 🌙', 'C’est le moment de tes adhkar du soir.', 'religion');
+    if (n.friday && (t = hm(n.fridayTime))) repeat(IDS.friday, { weekday: 6, hour: t[0], minute: t[1] }, 'C’est vendredi 🕌', 'Ghusl, siwak, Al-Kahf, salawat… Ta liste des sounnahs de Jumu’a t’attend.', 'religion');
+
+    // Rappels datés, jour par jour : celui d'aujourd'hui dépend de ce qui est déjà noté
+    const daily = (key, base, make) => {
+      const tt = hm(n[key + 'Time']);
+      if (!n[key] || !tt) return;
+      for (let i = 0; i < DAYS_AHEAD; i++) {
+        const at = new Date(now);
+        at.setDate(at.getDate() + i);
+        at.setHours(tt[0], tt[1], 0, 0);
+        if (at.getTime() <= now.getTime() + 30000) continue;
+        const c = make(i === 0);
+        if (c) out.push({ id: base + i, title: c.title, body: c.body, schedule: { at, allowWhileIdle: true }, extra: { tab: c.tab } });
+      }
+    };
+    daily('quran', IDS.quranBase, isToday => (isToday && ctx.quranPages > 0 ? null
+      : { title: 'Coran 📖', body: 'As-tu lu des pages du Coran aujourd’hui ? Note-les dans Istiqama.', tab: 'religion' }));
+    daily('evening', IDS.journalBase, isToday => {
+      const generic = { title: 'Istiqama', body: 'As-tu noté ta journée ? Prières, Coran, dhikr et habitudes.', tab: 'home' };
+      if (!isToday) return generic;
+      const p = ctx.prayerCount || 0;
+      if (p >= 5 && ctx.total && ctx.done >= ctx.total) return null; // tout est déjà rempli
+      if (!ctx.done) return { title: 'Istiqama', body: 'Tu n’as encore rien noté aujourd’hui. Prends une minute pour ta journée.', tab: 'home' };
+      if (p < 5) return { title: 'Istiqama', body: `${p} prière${p > 1 ? 's' : ''} notée${p > 1 ? 's' : ''} sur 5. Complète ta journée dans Istiqama.`, tab: 'religion' };
+      return { title: 'Istiqama', body: 'Tes prières sont notées. Pense au Coran, au dhikr et à tes habitudes.', tab: 'home' };
+    });
+    return out;
+  }
+
+  async function reschedule(state, { force = false, ctx = {} } = {}) {
+    const n = state.settings.notif || {};
+    const wanted = ['evening', 'quran', 'morning', 'eveningAdhkar', 'friday'].some(k => n[k]);
+    const plan = buildPlan(state, ctx);
+    const signature = JSON.stringify(plan);
+    if (!force && signature === lastSignature && lastStatus) return lastStatus;
+    let perm = wanted ? await permission(false) : 'not-needed';
+    try {
+      const pending = await LocalNotifications.getPending();
+      if (pending.notifications?.length) await LocalNotifications.cancel({ notifications: pending.notifications.map(x => ({ id: x.id })) });
+      if (wanted && perm === 'granted' && plan.length) await LocalNotifications.schedule({ notifications: plan });
+      lastSignature = signature;
+    } catch (e) {
+      console.warn('Programmation des notifications impossible', e);
+      perm = 'error';
+    }
+    lastStatus = { permission: perm, count: wanted && perm === 'granted' ? plan.length : 0 };
+    return lastStatus;
+  }
+
+  // ---------- Widgets d'écran d'accueil : bilan partagé via l'App Group ----------
+  function updateWidget(summary) {
+    clearTimeout(widgetTimer);
+    widgetTimer = setTimeout(() => {
+      const json = JSON.stringify(summary);
+      const key = json.replace(/"updatedAt":"[^"]*",?/, '');
+      if (key === lastWidget) return;
+      WidgetBridge.setSummary({ json }).then(() => { lastWidget = key; }).catch(e => console.warn('Widget non mis à jour', e));
+    }, 800);
+  }
+
+  // ---------- Événements de l'app ----------
+  function init(hooks) {
+    LocalNotifications.addListener('localNotificationActionPerformed', ev => {
+      const extra = ev?.notification?.extra || {};
+      hooks.openTab?.(extra.tab || 'home', extra.date);
+    });
+    // Appui sur un widget : istiqama://religion, istiqama://reports…
+    App.addListener('appUrlOpen', ({ url }) => {
+      try { const u = new URL(url); if (u.protocol === 'istiqama:') hooks.openTab?.(u.host || u.pathname.replace(/\//g, '') || 'home'); } catch (e) { /* lien ignoré */ }
+    });
+    App.addListener('appStateChange', ({ isActive }) => {
+      if (!isActive) { flushMirror(); return; }
+      hooks.onResume?.();
+    });
+  }
+
+  window.IstiqamaNative = { isNative: true, haptic, saveMirror, flushMirror, loadMirror, shareBackup, permission, reschedule, buildPlan, updateWidget, init, get status() { return lastStatus; } };
+})();
