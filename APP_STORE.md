@@ -91,7 +91,7 @@ Sur developer.apple.com → Certificates, IDs & Profiles → Identifiers :
   - Barre d'état lisible (texte clair), encoche et barre du bas bien gérées.
 
 ### 6. Remplir la fiche App Store
-- [ ] **Captures d'écran** : 3 à 6, prises sur un grand iPhone récent (Pro Max, Plus ou Air) avec l'app TestFlight. App Store Connect indique les tailles acceptées. Idées : écran d'accueil avec les widgets, tableau de bord, prières du jour, Coran et dhikr, rappels, bilans.
+- [ ] **Captures d'écran** : 6 captures prêtes au format iPhone 6,9 pouces (1320 × 2868) dans `appstore/captures/` : accueil, prières du jour, bilans, calendrier, habitudes, rappels. Elles montrent des données d'exemple. Glisse-les dans App Store Connect, dans la section iPhone 6,9 pouces. Tu peux ajouter plus tard une capture de tes widgets, prise sur ton iPhone.
 - [ ] **Sous-titre** (30 car. max) : `Prières, Coran et habitudes`
 - [ ] **Texte promotionnel** : `Suis tes prières, ta lecture du Coran, tes dhikr et tes habitudes, jour après jour. Privé, hors ligne, sans compte.`
 - [ ] **Mots-clés** (100 car. max) : `priere,salat,coran,dhikr,istighfar,habitudes,suivi,tracker,jumua,sunnah,muslim,tasbih,regularite`
