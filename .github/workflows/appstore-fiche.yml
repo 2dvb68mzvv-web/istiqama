@@ -1,0 +1,32 @@
+# Met à jour la fiche App Store (textes, catégories, URL, notes, captures) via la clé API.
+# Lancement manuel : onglet Actions → « App Store — mettre à jour la fiche » → Run workflow.
+name: App Store — mettre à jour la fiche
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fiche:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name == 'main' && 'app-store' || github.ref_name }}
+      - name: Clé API App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+      - name: Envoyer la fiche
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          command -v fastlane || brew install fastlane
+          cd ios
+          ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" fastlane metadata
+      - name: Nettoyer la clé
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
