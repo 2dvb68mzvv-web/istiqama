@@ -157,3 +157,7 @@ Sur developer.apple.com → Certificates, IDs & Profiles → Identifiers :
 1. Modifier les fichiers du site comme d'habitude (`index.html`, `app.js`, `style.css`…).
 2. Relancer le workflow avec un numéro de version plus élevé (ex. `1.1`). Le numéro de build augmente tout seul.
 3. Dans App Store Connect : nouvelle version → choisir le build → soumettre.
+
+## Prévu pour la version 1.1
+- Demande de note officielle d'Apple dans l'app (après quelques jours d'utilisation, juste après avoir rempli sa journée).
+- Bouton « Partager Istiqama » dans les Paramètres, avec le lien App Store (apps.apple.com/app/id6849672504).
