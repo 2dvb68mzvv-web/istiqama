@@ -17,7 +17,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: xcode-27  # image GitHub avec Xcode 27 (macOS 27, Apple Silicon)
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -32,9 +32,9 @@ jobs:
       - name: Choisir Xcode 27 (exigé par Capacitor 9)
         run: |
           XCODE=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$XCODE" ]; then echo "Xcode 27 introuvable sur ce Mac GitHub"; ls -d /Applications/Xcode*.app; exit 1; fi
-          sudo xcode-select -s "$XCODE"
+          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE"; fi
           xcodebuild -version
+          xcodebuild -version | head -1 | grep -q "Xcode 2[7-9]" || { echo "Xcode 27 introuvable"; ls -d /Applications/Xcode*.app; exit 1; }
 
       - name: Installer et préparer l'app
         run: |
