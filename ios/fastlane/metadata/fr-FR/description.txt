@@ -1,0 +1,35 @@
+Istiqama t'aide à rester constant au quotidien, sans compte et sans publicité.
+
+PRIÈRES
+• Les cinq prières de la journée : à l'heure ou en retard
+• À la mosquée ou à la maison, en groupe ou seul, avec l'heure réelle
+• Copie en un geste des prières de la veille
+
+CORAN ET DHIKR
+• Pages lues chaque jour, page actuelle et lectures complètes
+• Compteurs d'istighfar et de dhikr avec raccourcis +10, +33, +100
+
+WIDGETS ET RAPPELS
+• Ton bilan du jour et de la semaine directement sur l'écran d'accueil et l'écran verrouillé
+• Rappels des adhkar du matin et du soir
+• « As-tu lu des pages du Coran aujourd'hui ? »
+• Rappel du soir pour noter ta journée, adapté à ce que tu as déjà rempli
+
+VENDREDI
+• Liste des sounnahs de Jumu'a avec leurs références
+• Rappel le vendredi matin
+
+HABITUDES
+• Siwak, huile de nigelle, fil dentaire et tes propres habitudes
+• Cases à cocher, compteurs ou quantités
+
+CALENDRIERS ET BILANS
+• Calendriers mensuels et annuels, habitude par habitude ou tous ensemble
+• Totaux, moyennes, comparaisons et records
+• Un jour non renseigné n'est jamais compté comme un échec
+
+PRIVÉ PAR CONCEPTION
+• Tes données restent sur ton iPhone
+• Copie automatique incluse dans la sauvegarde iCloud de l'appareil
+• Export et restauration en un fichier JSON
+• Aucune donnée collectée, aucun compte, aucune publicité
