@@ -1,6 +1,6 @@
 Nouveautés de la version 1.1 :
 
-• Un tutoriel au premier lancement pour découvrir Istiqama en 4 écrans : noter sa journée, suivre sa régularité, le widget et les rappels.
+• Une visite guidée au premier lancement : Istiqama te montre directement chaque partie de l’app (prières, Coran, dhikr, habitudes, calendriers, bilans, rappels).
 • « Revoir le tutoriel » dans Réglages.
 • Partage Istiqama à tes proches en un appui, depuis Réglages.
 • Laisse une note directement depuis l'app : ça aide beaucoup d'autres personnes à la découvrir.
