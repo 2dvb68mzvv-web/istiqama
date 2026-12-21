@@ -66,11 +66,13 @@ jobs:
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          # Profils App Store pour l'app et les widgets, sur cette copie du projet seulement
-          sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = com.istiqama.quotidien;/&\
-          PROVISIONING_PROFILE_SPECIFIER = "Istiqama App Store";/' ios/App/App.xcodeproj/project.pbxproj
-          sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = com.istiqama.quotidien.widget;/&\
-          PROVISIONING_PROFILE_SPECIFIER = "Istiqama Widget App Store";/' ios/App/App.xcodeproj/project.pbxproj
+          # Profils App Store (désignés par UUID) pour l'app et les widgets, sur cette copie du projet seulement
+          source "$RUNNER_TEMP/profiles.env"
+          echo "Profil app : $APP_PROFILE / widgets : $WIDGET_PROFILE"
+          sed -i '' "s/PRODUCT_BUNDLE_IDENTIFIER = com.istiqama.quotidien;/&\\
+          PROVISIONING_PROFILE_SPECIFIER = \"$APP_PROFILE\";/" ios/App/App.xcodeproj/project.pbxproj
+          sed -i '' "s/PRODUCT_BUNDLE_IDENTIFIER = com.istiqama.quotidien.widget;/&\\
+          PROVISIONING_PROFILE_SPECIFIER = \"$WIDGET_PROFILE\";/" ios/App/App.xcodeproj/project.pbxproj
           grep -n "PROVISIONING_PROFILE_SPECIFIER" ios/App/App.xcodeproj/project.pbxproj
           xcodebuild archive \
             -project ios/App/App.xcodeproj -scheme App -configuration Release \
@@ -87,6 +89,9 @@ jobs:
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
         run: |
           plutil -replace teamID -string "$TEAM" ios/ExportOptions.plist
+          source "$RUNNER_TEMP/profiles.env"
+          /usr/libexec/PlistBuddy -c "Set :provisioningProfiles:com.istiqama.quotidien $APP_PROFILE" ios/ExportOptions.plist
+          /usr/libexec/PlistBuddy -c "Set :provisioningProfiles:com.istiqama.quotidien.widget $WIDGET_PROFILE" ios/ExportOptions.plist
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/Istiqama.xcarchive" \
             -exportOptionsPlist ios/ExportOptions.plist \

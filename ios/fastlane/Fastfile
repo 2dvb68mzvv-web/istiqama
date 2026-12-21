@@ -28,9 +28,16 @@ platform :ios do
       output_path: ENV.fetch("RUNNER_TEMP"),
     )
     File.write(File.join(ENV.fetch("RUNNER_TEMP"), "cert_id"), lane_context[SharedValues::CERT_CERTIFICATE_ID].to_s)
+    # Les profils sont désignés par leur UUID : après révocation du certificat précédent,
+    # Apple peut recréer un profil sous un nom suffixé (« Istiqama App Store 1797… »).
+    uuids = {}
     PROFILES.each do |identifier, name|
       get_provisioning_profile(api_key: key, app_identifier: identifier, provisioning_name: name, ignore_profiles_with_different_name: true, cert_id: lane_context[SharedValues::CERT_CERTIFICATE_ID], force: true, output_path: ENV.fetch("RUNNER_TEMP"))
+      uuids[identifier] = lane_context[SharedValues::SIGH_UUID].to_s
     end
+    File.write(File.join(ENV.fetch("RUNNER_TEMP"), "profiles.env"),
+      "APP_PROFILE=#{uuids['com.istiqama.quotidien']}\nWIDGET_PROFILE=#{uuids['com.istiqama.quotidien.widget']}\n")
+    UI.success("Profils : #{uuids}")
   end
 
   lane :cleanup do
@@ -42,6 +49,18 @@ platform :ios do
       if cert
         cert.delete!
         UI.success("Certificat temporaire révoqué")
+      end
+    end
+    # Les profils de ce build ne servent plus une fois le certificat révoqué
+    env = File.join(ENV.fetch("RUNNER_TEMP"), "profiles.env")
+    if File.exist?(env)
+      File.read(env).scan(/=(\S+)/).flatten.each do |uuid|
+        begin
+          profile = Spaceship::ConnectAPI::Profile.all.find { |p| p.uuid == uuid }
+          profile&.delete!
+        rescue => e
+          UI.important("Profil #{uuid} non supprimé : #{e}")
+        end
       end
     end
     delete_keychain(name: KEYCHAIN) if File.exist?(File.expand_path("~/Library/Keychains/#{KEYCHAIN}-db"))
