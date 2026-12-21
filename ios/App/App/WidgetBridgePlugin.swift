@@ -38,7 +38,7 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     /// Fenêtre officielle d'Apple « Vous aimez Istiqama ? ». iOS décide seul de l'afficher ou non
     /// (au plus 3 fois par an), donc l'appel peut ne rien montrer.
     @objc public func requestReview(_ call: CAPPluginCall) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             let scene = UIApplication.shared.connectedScenes
                 .first { $0.activationState == .foregroundActive } as? UIWindowScene
             if let scene = scene {
@@ -52,9 +52,10 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     @objc public func openStorePage(_ call: CAPPluginCall) {
         let review = call.getBool("review") ?? false
         let link = "https://apps.apple.com/app/id\(WidgetBridgePlugin.appStoreID)" + (review ? "?action=write-review" : "")
-        DispatchQueue.main.async {
-            guard let url = URL(string: link) else { call.reject("Lien invalide"); return }
-            UIApplication.shared.open(url) { _ in call.resolve() }
+        guard let url = URL(string: link) else { call.reject("Lien invalide"); return }
+        Task { @MainActor in
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            call.resolve()
         }
     }
 }
