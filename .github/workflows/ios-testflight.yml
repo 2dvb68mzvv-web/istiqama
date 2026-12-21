@@ -13,7 +13,11 @@ on:
       version:
         description: "Numéro de version affiché sur l'App Store"
         required: true
-        default: "1.0"
+        default: "1.1"
+  # Chaque modification de l'app poussée sur la branche app-store est compilée et envoyée sur TestFlight.
+  push:
+    branches: [app-store]
+    paths: ['app.js', 'native.js', 'style.css', 'index.html', 'ios/App/**', 'scripts/**', 'package.json', 'capacitor.config.json']
 
 jobs:
   build:
@@ -73,7 +77,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Istiqama.xcarchive" \
             DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Distribution" \
-            MARKETING_VERSION="${{ github.event.inputs.version }}" \
+            MARKETING_VERSION="${{ github.event.inputs.version || '1.1' }}" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}"
 
       - name: Envoyer sur App Store Connect

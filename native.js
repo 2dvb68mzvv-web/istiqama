@@ -142,6 +142,29 @@
     }, 800);
   }
 
+  // ---------- Avis et partage de l'app ----------
+  const STORE_URL = 'https://apps.apple.com/app/id6849672504';
+  function requestReview() {
+    return WidgetBridge.requestReview().catch(e => console.warn('Demande de note impossible', e));
+  }
+  function openStorePage(review) {
+    return WidgetBridge.openStorePage({ review: !!review }).catch(e => console.warn('App Store inaccessible', e));
+  }
+  async function shareApp() {
+    try {
+      await Share.share({
+        title: 'Istiqama',
+        text: 'Je suis ma pratique au quotidien avec Istiqama : prières, Coran, adhkar et habitudes. Gratuit, sans compte et sans pub 🤍',
+        url: STORE_URL,
+        dialogTitle: 'Partager Istiqama'
+      });
+      return true;
+    } catch (e) {
+      if (/cancel/i.test(String(e?.message || e))) return false;
+      throw e;
+    }
+  }
+
   // ---------- Événements de l'app ----------
   function init(hooks) {
     LocalNotifications.addListener('localNotificationActionPerformed', ev => {
@@ -158,5 +181,5 @@
     });
   }
 
-  window.IstiqamaNative = { isNative: true, haptic, saveMirror, flushMirror, loadMirror, shareBackup, permission, reschedule, buildPlan, updateWidget, init, get status() { return lastStatus; } };
+  window.IstiqamaNative = { isNative: true, haptic, saveMirror, flushMirror, loadMirror, shareBackup, permission, reschedule, buildPlan, updateWidget, init, requestReview, openStorePage, shareApp, get status() { return lastStatus; } };
 })();
