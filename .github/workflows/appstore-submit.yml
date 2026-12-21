@@ -1,0 +1,35 @@
+# Envoie une mise à jour à la vérification d'Apple.
+# Se lance quand ios/fastlane/SUBMIT change (contenu : « version build », ex. « 1.1 9 »), ou à la main depuis l'onglet Actions.
+name: App Store — soumettre une mise à jour
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [app-store]
+    paths: ['ios/fastlane/SUBMIT']
+
+jobs:
+  submit:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: app-store
+      - name: Clé API App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+      - name: Soumettre à Apple
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          command -v fastlane || brew install fastlane
+          cd ios
+          ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" fastlane submit
+      - name: Nettoyer la clé
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
