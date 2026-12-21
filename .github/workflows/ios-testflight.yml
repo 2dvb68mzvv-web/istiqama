@@ -17,7 +17,7 @@ on:
   # Chaque modification de l'app poussée sur la branche app-store est compilée et envoyée sur TestFlight.
   push:
     branches: [app-store]
-    paths: ['app.js', 'native.js', 'style.css', 'index.html', 'ios/App/**', 'scripts/**', 'package.json', 'capacitor.config.json']
+    paths: ['app.js', 'native.js', 'style.css', 'index.html', 'ios/App/**', 'ios/ExportOptions.plist', 'ios/fastlane/Fastfile', 'scripts/**', 'package.json', 'capacitor.config.json', '.github/workflows/ios-testflight.yml']
 
 jobs:
   build:
