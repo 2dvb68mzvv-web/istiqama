@@ -1,5 +1,5 @@
-const CACHE='istiqama-offline-v7';
-const ASSETS=['./','./index.html','./style.css','./app.js','./app.js?v=7','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./mosque_times.json'];
+const CACHE='istiqama-offline-v8';
+const ASSETS=['./','./index.html','./style.css','./app.js','./app.js?v=7','./adhkar.js','./adhkar.js?v=1','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./mosque_times.json'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('istiqama-offline-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',event=>{

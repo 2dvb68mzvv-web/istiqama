@@ -1,8 +1,9 @@
-Nouveautés de la version 1.1 :
+Nouveautés de la version 1.2 :
 
-• Une visite guidée au premier lancement : Istiqama te montre directement chaque partie de l’app (prières, Coran, dhikr, habitudes, calendriers, bilans, rappels).
-• « Revoir le tutoriel » dans Réglages.
-• Partage Istiqama à tes proches en un appui, depuis Réglages.
-• Laisse une note directement depuis l'app : ça aide beaucoup d'autres personnes à la découvrir.
+• Adhkar du matin et du soir : les textes en arabe, en phonétique et en français, avec un compteur pour chaque dhikr. Quand tout est lu, la journée est validée.
+• Tasbih plein écran : un grand bouton, des vibrations, et le mode « après la prière » (33 / 33 / 34).
+• Prières surérogatoires : les 12 rak'ats sunnah, witr, duha et qiyam.
+• Séries et badges : tes séries en cours et tes records, dans l'onglet Bilans.
+• Bilan de la semaine : une notification le dimanche soir avec ton résumé (à activer dans Réglages).
 
 Qu'Allah facilite ta constance.

@@ -15,7 +15,7 @@
 
   const MIRROR = { path: 'istiqama/donnees.json', directory: 'LIBRARY' };
   // Identifiants : rappels répétés fixes, rappels datés = base + numéro du jour (tout est reprogrammé à chaque fois)
-  const IDS = { friday: 2, morning: 3, eveningAdhkar: 4, quranBase: 100, journalBase: 200 };
+  const IDS = { friday: 2, morning: 3, eveningAdhkar: 4, weekly: 5, weeklyNext: 6, quranBase: 100, journalBase: 200 };
   const DAYS_AHEAD = 21; // 3 + 2×21 = 45 notifications au plus (iOS en garde 64)
 
   let mirrorTimer = null, mirrorPending = null, lastSignature = '', lastStatus = null, widgetTimer = null, lastWidget = '';
@@ -24,6 +24,7 @@
   function haptic(kind) {
     try {
       if (kind === 'success') Haptics.notification({ type: 'SUCCESS' });
+      else if (kind === 'medium') Haptics.impact({ style: 'MEDIUM' });
       else Haptics.impact({ style: 'LIGHT' });
     } catch (e) { /* sans effet si indisponible */ }
   }
@@ -79,10 +80,24 @@
     const n = state.settings.notif || {};
     const out = [];
     let t;
-    const repeat = (id, on, title, body, tab) => out.push({ id, title, body, schedule: { on, allowWhileIdle: true }, extra: { tab } });
-    if (n.morning && (t = hm(n.morningTime))) repeat(IDS.morning, { hour: t[0], minute: t[1] }, 'Adhkar du matin 🌅', 'Prends quelques minutes pour tes adhkar du matin.', 'religion');
-    if (n.eveningAdhkar && (t = hm(n.eveningAdhkarTime))) repeat(IDS.eveningAdhkar, { hour: t[0], minute: t[1] }, 'Adhkar du soir 🌙', 'C’est le moment de tes adhkar du soir.', 'religion');
+    const repeat = (id, on, title, body, tab, open) => out.push({ id, title, body, schedule: { on, allowWhileIdle: true }, extra: open ? { tab, open } : { tab } });
+    if (n.morning && (t = hm(n.morningTime))) repeat(IDS.morning, { hour: t[0], minute: t[1] }, 'Adhkar du matin 🌅', 'Prends quelques minutes pour tes adhkar du matin.', 'religion', 'adhkar:matin');
+    if (n.eveningAdhkar && (t = hm(n.eveningAdhkarTime))) repeat(IDS.eveningAdhkar, { hour: t[0], minute: t[1] }, 'Adhkar du soir 🌙', 'C’est le moment de tes adhkar du soir.', 'religion', 'adhkar:soir');
     if (n.friday && (t = hm(n.fridayTime))) repeat(IDS.friday, { weekday: 6, hour: t[0], minute: t[1] }, 'C’est vendredi 🕌', 'Ghusl, siwak, Al-Kahf, salawat… Ta liste des sounnahs de Jumu’a t’attend.', 'religion');
+
+    // Bilan de la semaine : le prochain dimanche avec le résumé calculé par app.js (ctx.week), puis le suivant en texte générique
+    if (n.weekly && (t = hm(n.weeklyTime))) {
+      const at = new Date(now);
+      at.setHours(t[0], t[1], 0, 0);
+      at.setDate(at.getDate() + ((7 - at.getDay()) % 7));
+      if (at.getTime() <= now.getTime() + 30000) at.setDate(at.getDate() + 7);
+      const ymd = `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}`;
+      const generic = 'Prends un moment pour faire le point sur ta semaine dans Istiqama.';
+      const body = ctx.week && ctx.week.date === ymd ? ctx.week.body : generic;
+      out.push({ id: IDS.weekly, title: 'Ton bilan de la semaine 📊', body, schedule: { at, allowWhileIdle: true }, extra: { tab: 'reports' } });
+      const next = new Date(at); next.setDate(next.getDate() + 7);
+      out.push({ id: IDS.weeklyNext, title: 'Ton bilan de la semaine 📊', body: generic, schedule: { at: next, allowWhileIdle: true }, extra: { tab: 'reports' } });
+    }
 
     // Rappels datés, jour par jour : celui d'aujourd'hui dépend de ce qui est déjà noté
     const daily = (key, base, make) => {
@@ -113,7 +128,7 @@
 
   async function reschedule(state, { force = false, ctx = {} } = {}) {
     const n = state.settings.notif || {};
-    const wanted = ['evening', 'quran', 'morning', 'eveningAdhkar', 'friday'].some(k => n[k]);
+    const wanted = ['evening', 'quran', 'morning', 'eveningAdhkar', 'friday', 'weekly'].some(k => n[k]);
     const plan = buildPlan(state, ctx);
     const signature = JSON.stringify(plan);
     if (!force && signature === lastSignature && lastStatus) return lastStatus;
@@ -169,7 +184,7 @@
   function init(hooks) {
     LocalNotifications.addListener('localNotificationActionPerformed', ev => {
       const extra = ev?.notification?.extra || {};
-      hooks.openTab?.(extra.tab || 'home', extra.date);
+      hooks.openTab?.(extra.tab || 'home', extra.date, extra.open);
     });
     // Appui sur un widget : istiqama://religion, istiqama://reports…
     App.addListener('appUrlOpen', ({ url }) => {
