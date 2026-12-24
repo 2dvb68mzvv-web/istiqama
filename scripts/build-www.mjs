@@ -7,7 +7,7 @@ const out = 'www';
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-for (const file of ['index.html', 'app.js', 'adhkar.js', 'native.js', 'style.css', 'manifest.webmanifest']) {
+for (const file of ['index.html', 'app.js', 'adhkar.js', 'hadiths.js', 'native.js', 'style.css', 'manifest.webmanifest']) {
   cpSync(file, `${out}/${file}`);
 }
 cpSync('assets', `${out}/assets`, { recursive: true });

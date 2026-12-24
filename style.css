@@ -139,3 +139,11 @@ body.fo-open{overflow:hidden}
 .wn-points{margin:12px 0 18px}
 .wn-points li{align-items:flex-start}
 .wn-points li>span:last-child{display:flex;flex-direction:column}
+/* Hadith du jour */
+.hadith-card{background:linear-gradient(160deg,#1c3a27,#132619);border-color:#3e6e4f}
+.hadith-fr{font-size:16.5px;line-height:1.55;font-weight:600;margin:12px 0 10px;padding-left:14px;border-left:3px solid var(--green);color:#f1f8f1}
+.hadith-ar{font-size:22px;margin:4px 0 10px}
+.hadith-src{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.hadith-src strong{color:var(--green);font-weight:700}
+.hadith-share{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.link-btn{border:0;background:transparent;color:var(--green);font-weight:700;font-size:13px;padding:4px 0}

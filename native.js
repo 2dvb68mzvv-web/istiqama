@@ -165,6 +165,17 @@
   function openStorePage(review) {
     return WidgetBridge.openStorePage({ review: !!review }).catch(e => console.warn('App Store inaccessible', e));
   }
+  // Image (PNG en base64, sans préfixe data:) partagée via la feuille de partage iOS : Snapchat, WhatsApp, Instagram…
+  async function shareImage(filename, base64, text) {
+    const written = await Filesystem.writeFile({ path: filename, data: base64, directory: 'CACHE' });
+    try {
+      await Share.share({ title: 'Istiqama', text, url: STORE_URL, files: [written.uri], dialogTitle: 'Partager' });
+      return true;
+    } catch (e) {
+      if (/cancel/i.test(String(e?.message || e))) return false;
+      throw e;
+    }
+  }
   async function shareApp() {
     try {
       await Share.share({
@@ -196,5 +207,5 @@
     });
   }
 
-  window.IstiqamaNative = { isNative: true, haptic, saveMirror, flushMirror, loadMirror, shareBackup, permission, reschedule, buildPlan, updateWidget, init, requestReview, openStorePage, shareApp, get status() { return lastStatus; } };
+  window.IstiqamaNative = { isNative: true, haptic, saveMirror, flushMirror, loadMirror, shareBackup, permission, reschedule, buildPlan, updateWidget, init, requestReview, openStorePage, shareApp, shareImage, get status() { return lastStatus; } };
 })();
