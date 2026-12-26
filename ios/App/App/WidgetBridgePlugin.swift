@@ -3,18 +3,28 @@ import Capacitor
 import WidgetKit
 import StoreKit
 import UIKit
+import MessageUI
 
 /// Plugin local : reçoit le bilan calculé par l'app web (native.js → WidgetBridge.setSummary)
 /// et le dépose dans l'App Group partagé avec l'extension widget, puis rafraîchit les widgets.
 @objc(WidgetBridgePlugin)
-public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
+public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin, MFMessageComposeViewControllerDelegate {
     public let identifier = "WidgetBridgePlugin"
     public let jsName = "WidgetBridge"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "setSummary", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "openStorePage", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "openStorePage", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareTargets", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareSnapchat", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareWhatsApp", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareMessages", returnType: CAPPluginReturnPromise)
     ]
+
+    static let storeURL = "https://apps.apple.com/app/id6849672504"
+    /// Client ID Snap Kit (portail développeur Snapchat), lu dans Info.plist (clé SnapClientId). Vide tant qu'il n'est pas obtenu.
+    static var snapClientId: String { (Bundle.main.object(forInfoDictionaryKey: "SnapClientId") as? String ?? "").trimmingCharacters(in: .whitespaces) }
+    private var pendingMessageCall: CAPPluginCall?
 
     static let appStoreID = "6849672504"
 
@@ -57,5 +67,85 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
             call.resolve()
         }
+    }
+
+    // MARK: - Partage vers Snapchat, WhatsApp et Messages
+
+    private func imageData(_ call: CAPPluginCall, jpeg: Bool) -> Data? {
+        guard let uri = call.getString("uri"), let url = URL(string: uri) else { return nil }
+        let path = url.isFileURL ? url.path : uri
+        guard let image = UIImage(contentsOfFile: path) else { return nil }
+        return jpeg ? image.jpegData(compressionQuality: 0.92) : image.pngData()
+    }
+
+    @objc public func shareTargets(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let app = UIApplication.shared
+            call.resolve([
+                "snapchat": app.canOpenURL(URL(string: "snapchat://")!),
+                "snapReady": !WidgetBridgePlugin.snapClientId.isEmpty,
+                "whatsapp": app.canOpenURL(URL(string: "whatsapp://")!),
+                "messages": MFMessageComposeViewController.canSendText()
+            ])
+        }
+    }
+
+    /// Creative Kit (sans SDK) : l'image plein écran, une légende et le lien App Store attaché au Snap,
+    /// déposés dans le presse-papiers puis lus par Snapchat (écran d'aperçu, prêt à envoyer ou à mettre en story).
+    @objc public func shareSnapchat(_ call: CAPPluginCall) {
+        let clientId = WidgetBridgePlugin.snapClientId
+        guard !clientId.isEmpty else { call.reject("Partage Snapchat pas encore activé", "NO_CLIENT_ID"); return }
+        guard let data = imageData(call, jpeg: true) else { call.reject("Image introuvable"); return }
+        var item: [String: Any] = [
+            "com.snapchat.creativekit.clientID": clientId,
+            "com.snapchat.creativekit.backgroundImage": data,
+            "com.snapchat.creativekit.attachmentURL": call.getString("url") ?? WidgetBridgePlugin.storeURL,
+            "com.snapchat.creativekit.appName": "Istiqama"
+        ]
+        if let caption = call.getString("caption"), !caption.isEmpty { item["com.snapchat.creativekit.captionText"] = caption }
+        DispatchQueue.main.async {
+            UIPasteboard.general.setItems([item], options: [.expirationDate: Date().addingTimeInterval(5 * 60)])
+            var comps = URLComponents(string: "snapchat://creativekit/preview/1")!
+            comps.queryItems = [
+                URLQueryItem(name: "checkcount", value: String(UIPasteboard.general.changeCount)),
+                URLQueryItem(name: "clientId", value: clientId),
+                URLQueryItem(name: "appDisplayName", value: "Istiqama")
+            ]
+            guard let url = comps.url, UIApplication.shared.canOpenURL(url) else { call.reject("Snapchat n’est pas installé", "NOT_INSTALLED"); return }
+            UIApplication.shared.open(url, options: [:]) { ok in ok ? call.resolve() : call.reject("Snapchat n’a pas pu s’ouvrir") }
+        }
+    }
+
+    /// WhatsApp n'accepte pas d'image avec légende venant d'une autre app : on envoie le texte avec le lien,
+    /// WhatsApp affiche alors l'aperçu de la fiche App Store (icône et nom d'Istiqama).
+    @objc public func shareWhatsApp(_ call: CAPPluginCall) {
+        let text = call.getString("text") ?? WidgetBridgePlugin.storeURL
+        var comps = URLComponents(string: "whatsapp://send")!
+        comps.queryItems = [URLQueryItem(name: "text", value: text)]
+        DispatchQueue.main.async {
+            guard let url = comps.url, UIApplication.shared.canOpenURL(url) else { call.reject("WhatsApp n’est pas installé", "NOT_INSTALLED"); return }
+            UIApplication.shared.open(url, options: [:]) { ok in ok ? call.resolve() : call.reject("WhatsApp n’a pas pu s’ouvrir") }
+        }
+    }
+
+    /// Messages : l'image en pièce jointe et le texte avec le lien.
+    @objc public func shareMessages(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard MFMessageComposeViewController.canSendText() else { call.reject("Messages indisponible", "NOT_AVAILABLE"); return }
+            let vc = MFMessageComposeViewController()
+            vc.body = call.getString("text") ?? WidgetBridgePlugin.storeURL
+            if MFMessageComposeViewController.canSendAttachments(), let data = self.imageData(call, jpeg: false) {
+                vc.addAttachmentData(data, typeIdentifier: "public.png", filename: "hadith-du-jour.png")
+            }
+            vc.messageComposeDelegate = self
+            self.pendingMessageCall = call
+            self.bridge?.viewController?.present(vc, animated: true)
+        }
+    }
+
+    public func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
+        controller.dismiss(animated: true)
+        pendingMessageCall?.resolve(["sent": result == .sent])
+        pendingMessageCall = nil
     }
 }
