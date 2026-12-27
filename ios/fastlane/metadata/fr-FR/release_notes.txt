@@ -1,5 +1,6 @@
 Nouveautés de la version 1.2 :
 
+• Hadith du jour : chaque jour sur l'accueil, un hadith authentique d'Al-Bukhari ou de Muslim avec sa source. Tu peux le partager en image sur Snapchat, WhatsApp ou Messages.
 • Adhkar du matin et du soir : les textes en arabe, en phonétique et en français, avec un compteur pour chaque dhikr. Quand tout est lu, la journée est validée.
 • Tasbih plein écran : un grand bouton, des vibrations, et le mode « après la prière » (33 / 33 / 34).
 • Prières surérogatoires : les 12 rak'ats sunnah, witr, duha et qiyam.
