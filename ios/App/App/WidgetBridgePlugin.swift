@@ -103,9 +103,8 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin, MFMessageComposeVi
     }
 
     /// Creative Kit (sans SDK) : l'image plein écran et une légende, déposées dans le presse-papiers puis lues
-    /// par Snapchat (écran d'aperçu, prêt à envoyer ou à mettre en story).
-    /// Snap n'autorise pas les liens de téléchargement attachés au Snap : le lien de l'app (paramètre url) est mis
-    /// en 2e élément du presse-papiers, pour que l'utilisateur puisse le coller lui-même avec l'outil trombone de Snapchat.
+    /// par Snapchat (écran d'aperçu, prêt à envoyer ou à mettre en story). Un seul élément dans le presse-papiers :
+    /// Snapchat affiche une erreur s'il y en a d'autres. Pas de lien attaché : Snap interdit les liens de téléchargement d'app.
     @objc public func shareSnapchat(_ call: CAPPluginCall) {
         let clientId = WidgetBridgePlugin.snapClientId
         guard !clientId.isEmpty else { call.reject("Partage Snapchat pas encore activé", "NO_CLIENT_ID"); return }
@@ -116,12 +115,8 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin, MFMessageComposeVi
             "com.snapchat.creativekit.appName": "Istiqama"
         ]
         if let caption = call.getString("caption"), !caption.isEmpty { item["com.snapchat.creativekit.captionText"] = caption }
-        var items: [[String: Any]] = [item]
-        if let link = call.getString("url"), let url = URL(string: link) {
-            items.append(["public.utf8-plain-text": link, "public.url": url])
-        }
         DispatchQueue.main.async {
-            UIPasteboard.general.setItems(items, options: [.expirationDate: Date().addingTimeInterval(5 * 60)])
+            UIPasteboard.general.setItems([item], options: [.expirationDate: Date().addingTimeInterval(5 * 60)])
             var comps = URLComponents(string: "snapchat://creativekit/preview/1")!
             comps.queryItems = [
                 URLQueryItem(name: "checkcount", value: String(UIPasteboard.general.changeCount)),
