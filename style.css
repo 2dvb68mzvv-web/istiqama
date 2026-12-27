@@ -149,7 +149,7 @@ body.fo-open{overflow:hidden}
 .link-btn{border:0;background:transparent;color:var(--green);font-weight:700;font-size:13px;padding:4px 0}
 /* Feuille de partage */
 #shareRoot{position:fixed;inset:0;z-index:240;display:flex;align-items:flex-end;justify-content:center}
-.share-sheet{position:relative;width:100%;max-width:560px;background:#13221a;border:1px solid #2f5039;border-bottom:0;border-radius:26px 26px 0 0;padding:8px 18px max(18px,calc(env(safe-area-inset-bottom) + 12px));box-shadow:0 -20px 60px #000a;animation:sheetUp .28s cubic-bezier(.2,.9,.3,1)}
+.share-sheet{position:relative;width:100%;max-width:560px;max-height:94dvh;overflow:auto;background:#13221a;border:1px solid #2f5039;border-bottom:0;border-radius:26px 26px 0 0;padding:8px 18px max(18px,calc(env(safe-area-inset-bottom) + 12px));box-shadow:0 -20px 60px #000a;animation:sheetUp .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
 .share-grab{width:40px;height:5px;border-radius:9px;background:#ffffff26;margin:2px auto 10px}
 .share-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -167,4 +167,4 @@ body.fo-open{overflow:hidden}
 .share-target:disabled{opacity:.45}
 .share-target:active .st-ic{transform:scale(.94)}
 
-.share-tests{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:8px}.share-tests .btn-row>.btn{flex:1 1 30%;font-size:11px;padding:6px 6px}
+.share-tip{margin:4px 0 12px;padding:12px 13px;border-radius:14px;border:1px solid #6b6a2e;background:#2c2b17;color:#efe9b8;font-size:13px;line-height:1.45;display:flex;flex-direction:column;gap:10px}.share-tip strong{color:#FFFC00}
