@@ -18,7 +18,8 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin, MFMessageComposeVi
         CAPPluginMethod(name: "shareTargets", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shareSnapchat", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shareWhatsApp", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "shareMessages", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "shareMessages", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareSheet", returnType: CAPPluginReturnPromise)
     ]
 
     static let storeURL = "https://apps.apple.com/app/id6849672504"
@@ -95,7 +96,8 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin, MFMessageComposeVi
                 "snapchat": app.canOpenURL(URL(string: "snapchat://")!),
                 "snapReady": !WidgetBridgePlugin.snapClientId.isEmpty,
                 "whatsapp": app.canOpenURL(URL(string: "whatsapp://")!),
-                "messages": MFMessageComposeViewController.canSendText()
+                "messages": MFMessageComposeViewController.canSendText(),
+                "testflight": WidgetBridgePlugin.isTestFlight
             ])
         }
     }
@@ -123,6 +125,35 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin, MFMessageComposeVi
             ]
             guard let url = comps.url, UIApplication.shared.canOpenURL(url) else { call.reject("Snapchat n’est pas installé", "NOT_INSTALLED"); return }
             UIApplication.shared.open(url, options: [:]) { ok in ok ? call.resolve() : call.reject("Snapchat n’a pas pu s’ouvrir") }
+        }
+    }
+
+    /// Feuille de partage iOS avec des éléments choisis : l'image (UIImage) et/ou le lien (URL), plus un texte éventuel.
+    /// mode « image-url » : image + lien ; mode « url » : lien seul (Snapchat l'attache alors au Snap, comme depuis Safari).
+    @objc public func shareSheet(_ call: CAPPluginCall) {
+        let mode = call.getString("mode") ?? "image-url"
+        guard let link = URL(string: call.getString("url") ?? WidgetBridgePlugin.storeURL) else { call.reject("Lien invalide"); return }
+        var items: [Any] = []
+        if mode != "url" {
+            guard let data = imageData(call, jpeg: false), let image = UIImage(data: data) else { call.reject("Image introuvable"); return }
+            items.append(image)
+        }
+        items.append(link)
+        if let text = call.getString("text"), !text.isEmpty { items.append(text) }
+        DispatchQueue.main.async {
+            guard let host = self.bridge?.viewController else { call.reject("Écran indisponible"); return }
+            let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
+            sheet.excludedActivityTypes = [.assignToContact, .print, .addToReadingList, .openInIBooks, .markupAsPDF]
+            if let pop = sheet.popoverPresentationController {
+                pop.sourceView = host.view
+                pop.sourceRect = CGRect(x: host.view.bounds.midX, y: host.view.bounds.maxY - 40, width: 1, height: 1)
+                pop.permittedArrowDirections = []
+            }
+            sheet.completionWithItemsHandler = { type, completed, _, error in
+                if let error = error { call.reject(error.localizedDescription); return }
+                call.resolve(["completed": completed, "activity": type?.rawValue ?? ""])
+            }
+            host.present(sheet, animated: true)
         }
     }
 

@@ -182,11 +182,16 @@
     return w.uri;
   }
   function shareTargets() {
-    return WidgetBridge.shareTargets().catch(() => ({ snapchat: false, snapReady: false, whatsapp: false, messages: false }));
+    return WidgetBridge.shareTargets().catch(() => ({ snapchat: false, snapReady: false, whatsapp: false, messages: false, testflight: false }));
   }
   function shareSnapchat(uri, caption, url) { return WidgetBridge.shareSnapchat({ uri, caption, url }); }
   function shareWhatsApp(text) { return WidgetBridge.shareWhatsApp({ text }); }
   function shareMessages(uri, text) { return WidgetBridge.shareMessages({ uri, text }); }
+  // Feuille de partage iOS : mode 'image-url' (image + lien) ou 'url' (lien seul)
+  async function shareSnapSheet(uri, url, mode, text) {
+    try { await WidgetBridge.shareSheet({ uri, url, mode, text }); return true; }
+    catch (e) { if (/cancel/i.test(String(e?.message || e))) return false; throw e; }
+  }
   async function shareFile(uri, text) {
     try { await Share.share({ title: 'Istiqama', text, url: STORE_URL, files: [uri], dialogTitle: 'Partager' }); return true; }
     catch (e) { if (/cancel/i.test(String(e?.message || e))) return false; throw e; }
@@ -223,5 +228,5 @@
     });
   }
 
-  window.IstiqamaNative = { isNative: true, haptic, saveMirror, flushMirror, loadMirror, shareBackup, permission, reschedule, buildPlan, updateWidget, init, requestReview, openStorePage, shareApp, shareImage, writeImage, shareTargets, shareSnapchat, shareWhatsApp, shareMessages, shareFile, get status() { return lastStatus; } };
+  window.IstiqamaNative = { isNative: true, haptic, saveMirror, flushMirror, loadMirror, shareBackup, permission, reschedule, buildPlan, updateWidget, init, requestReview, openStorePage, shareApp, shareImage, writeImage, shareTargets, shareSnapchat, shareWhatsApp, shareMessages, shareFile, shareSnapSheet, get status() { return lastStatus; } };
 })();
