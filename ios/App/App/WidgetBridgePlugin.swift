@@ -22,8 +22,18 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin, MFMessageComposeVi
     ]
 
     static let storeURL = "https://apps.apple.com/app/id6849672504"
-    /// Client ID Snap Kit (portail développeur Snapchat), lu dans Info.plist (clé SnapClientId). Vide tant qu'il n'est pas obtenu.
-    static var snapClientId: String { (Bundle.main.object(forInfoDictionaryKey: "SnapClientId") as? String ?? "").trimmingCharacters(in: .whitespaces) }
+    /// Client ID Snap Kit (portail développeur Snapchat, app « Istiqama »), lus dans Info.plist.
+    /// - Build TestFlight : identifiant Staging (marche pour les comptes testeurs déclarés sur le portail).
+    /// - Build App Store : identifiant Production, seulement quand SnapProductionReady vaut true
+    ///   (à passer à true une fois l'app validée par Snap). Sinon vide : l'app propose la liste de partage d'iOS.
+    static var snapClientId: String {
+        func plist(_ key: String) -> String { (Bundle.main.object(forInfoDictionaryKey: key) as? String ?? "").trimmingCharacters(in: .whitespaces) }
+        if isTestFlight { return plist("SnapClientIdStaging") }
+        let ready = Bundle.main.object(forInfoDictionaryKey: "SnapProductionReady") as? Bool ?? false
+        return ready ? plist("SnapClientId") : ""
+    }
+    /// Vrai pour un build installé depuis TestFlight (reçu « sandbox »).
+    static var isTestFlight: Bool { Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" }
     private var pendingMessageCall: CAPPluginCall?
 
     static let appStoreID = "6849672504"
