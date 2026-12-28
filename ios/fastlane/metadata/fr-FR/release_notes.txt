@@ -1,10 +1,9 @@
-Nouveautés de la version 1.2 :
+Nouveautés de la version 1.3 :
 
-• Hadith du jour : chaque jour sur l'accueil, un hadith authentique d'Al-Bukhari ou de Muslim avec sa source. Tu peux le partager en image sur Snapchat, WhatsApp ou Messages.
-• Adhkar du matin et du soir : les textes en arabe, en phonétique et en français, avec un compteur pour chaque dhikr. Quand tout est lu, la journée est validée.
-• Tasbih plein écran : un grand bouton, des vibrations, et le mode « après la prière » (33 / 33 / 34).
-• Prières surérogatoires : les 12 rak'ats sunnah, witr, duha et qiyam.
-• Séries et badges : tes séries en cours et tes records, dans l'onglet Bilans.
-• Bilan de la semaine : une notification le dimanche soir avec ton résumé (à activer dans Réglages).
+• Horaires de ta mosquée : choisis ta mosquée parmi 6 mosquées de la région lyonnaise (Bourgoin-Jallieu, Lyon 8e, Saint-Priest, Vaulx-en-Velin, Vénissieux, Villefontaine). L'accueil affiche les horaires du jour publiés par la mosquée, la prochaine prière avec un compte à rebours et le Jumu'a du vendredi.
+• Rappels de prière : une notification à l'heure de chaque prière, ou quelques minutes avant. Tu choisis les prières concernées (Réglages, Notifications).
+• Dans l'onglet Religion, l'heure de la mosquée s'affiche sous chaque prière.
+• Ta mosquée n'est pas dans la liste ? Choisis « Pas dans la liste » et la carte disparaît.
+• Petites corrections et améliorations.
 
 Qu'Allah facilite ta constance.

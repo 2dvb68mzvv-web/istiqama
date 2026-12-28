@@ -92,6 +92,10 @@ platform :ios do
     notes_dir = File.join(ENV.fetch("RUNNER_TEMP"), "release-metadata", "fr-FR")
     FileUtils.mkdir_p(notes_dir)
     FileUtils.cp(File.expand_path("metadata/fr-FR/release_notes.txt", __dir__), notes_dir)
+    # Note pour l'équipe de vérification d'Apple (seuls les champs présents sont mis à jour : contact inchangé)
+    review_dir = File.join(File.dirname(notes_dir), "review_information")
+    FileUtils.mkdir_p(review_dir)
+    FileUtils.cp(File.expand_path("metadata/review_information/notes.txt", __dir__), review_dir)
     deliver(
       api_key: key,
       app_identifier: "com.istiqama.quotidien",
