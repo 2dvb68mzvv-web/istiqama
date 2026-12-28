@@ -15,8 +15,9 @@ cpSync('assets', `${out}/assets`, { recursive: true });
 cpSync('node_modules/@capacitor/core/dist/capacitor.js', `${out}/capacitor.js`);
 
 let html = readFileSync('index.html', 'utf8');
-const appTag = '<script src="app.js?v=7" defer></script>';
-if (!html.includes(appTag)) throw new Error('Balise app.js introuvable dans index.html');
+// La version (?v=…) change à chaque mise à jour du site : on cherche la balise quelle que soit sa version
+const appTag = (html.match(/<script src="app\.js\?v=\d+" defer><\/script>/) || [])[0];
+if (!appTag) throw new Error('Balise app.js introuvable dans index.html');
 html = html
   .replace('<link rel="manifest" href="manifest.webmanifest"/>', '')
   .replace(appTag, '<script src="capacitor.js"></script>\n  <script src="native.js"></script>\n  ' + appTag);
