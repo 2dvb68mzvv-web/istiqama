@@ -15,8 +15,11 @@
 
   const MIRROR = { path: 'istiqama/donnees.json', directory: 'LIBRARY' };
   // Identifiants : rappels répétés fixes, rappels datés = base + numéro du jour (tout est reprogrammé à chaque fois)
-  const IDS = { friday: 2, morning: 3, eveningAdhkar: 4, weekly: 5, weeklyNext: 6, quranBase: 100, journalBase: 200 };
-  const DAYS_AHEAD = 21; // 3 + 2×21 = 45 notifications au plus (iOS en garde 64)
+  const IDS = { friday: 2, morning: 3, eveningAdhkar: 4, weekly: 5, weeklyNext: 6, mosqueEnd: 7, quranBase: 100, journalBase: 200, prayerBase: 300 };
+  const DAYS_AHEAD = 21; // 3 + 2 + 2×21 = 47 notifications au plus (iOS en garde 64)
+  // Avec les rappels de prière : 7 jours pour tout, soit 3 + 3 + 2×7 + 5×7 = 55 au plus
+  const PRAYER_DAYS = 7, SHORT_DAYS = 7;
+  const PRAYER_NAMES = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
   let mirrorTimer = null, mirrorPending = null, lastSignature = '', lastStatus = null, widgetTimer = null, lastWidget = '';
 
@@ -99,11 +102,42 @@
       out.push({ id: IDS.weeklyNext, title: 'Ton bilan de la semaine 📊', body: generic, schedule: { at: next, allowWhileIdle: true }, extra: { tab: 'reports' } });
     }
 
+    // Heures de prière de la mosquée choisie (ctx.mosque, préparé par app.js) : un rappel par prière, sur 7 jours
+    const mosque = ctx.mosque && Array.isArray(ctx.mosque.days) ? ctx.mosque : null;
+    const prayersOn = !!(n.prayers && mosque && mosque.days.length);
+    if (prayersOn) {
+      const off = [0, 5, 10, 15, 20, 30].includes(Number(n.offset)) ? Number(n.offset) : 0;
+      mosque.days.slice(0, PRAYER_DAYS).forEach((day, di) => {
+        const [y, mo, d] = day.date.split('-').map(Number);
+        PRAYER_NAMES.forEach((p, pi) => {
+          if (n.perPrayer && n.perPrayer[p] === false) return;
+          const jumua = p === 'Dhuhr' && Array.isArray(day.jumua) && day.jumua.length ? day.jumua : null;
+          const time = jumua ? jumua[0] : day.times && day.times[p];
+          const tt = hm(time);
+          if (!tt) return;
+          const at = new Date(y, mo - 1, d, tt[0], tt[1] - off, 0, 0);
+          if (at.getTime() <= now.getTime() + 30000) return;
+          const label = jumua ? 'Jumu’a' : p;
+          const title = `🕌 ${label} · ${jumua ? jumua.join(' et ') : time}`;
+          const body = off ? `${label} dans ${off} minutes · ${mosque.name}`
+            : jumua ? `C’est l’heure de la prière du vendredi · ${mosque.name}` : `C’est l’heure de la prière · ${mosque.name}`;
+          out.push({ id: IDS.prayerBase + di * 5 + pi, title, body, schedule: { at, allowWhileIdle: true }, extra: { tab: 'religion' } });
+        });
+      });
+      // Fin des horaires embarqués : prévenir le dernier soir qu'une mise à jour de l'app est nécessaire
+      if (mosque.until && mosque.days.some(x => x.date === mosque.until)) {
+        const [y, mo, d] = mosque.until.split('-').map(Number);
+        const at = new Date(y, mo - 1, d, 20, 30, 0, 0);
+        if (at.getTime() > now.getTime() + 30000) out.push({ id: IDS.mosqueEnd, title: 'Horaires de ta mosquée', body: 'Les horaires enregistrés s’arrêtent ce soir. Mets à jour Istiqama pour recevoir la suite.', schedule: { at, allowWhileIdle: true }, extra: { tab: 'home' } });
+      }
+    }
+
     // Rappels datés, jour par jour : celui d'aujourd'hui dépend de ce qui est déjà noté
+    const daysAhead = prayersOn ? SHORT_DAYS : DAYS_AHEAD;
     const daily = (key, base, make) => {
       const tt = hm(n[key + 'Time']);
       if (!n[key] || !tt) return;
-      for (let i = 0; i < DAYS_AHEAD; i++) {
+      for (let i = 0; i < daysAhead; i++) {
         const at = new Date(now);
         at.setDate(at.getDate() + i);
         at.setHours(tt[0], tt[1], 0, 0);
@@ -128,7 +162,7 @@
 
   async function reschedule(state, { force = false, ctx = {} } = {}) {
     const n = state.settings.notif || {};
-    const wanted = ['evening', 'quran', 'morning', 'eveningAdhkar', 'friday', 'weekly'].some(k => n[k]);
+    const wanted = ['evening', 'quran', 'morning', 'eveningAdhkar', 'friday', 'weekly', 'prayers'].some(k => n[k]);
     const plan = buildPlan(state, ctx);
     const signature = JSON.stringify(plan);
     if (!force && signature === lastSignature && lastStatus) return lastStatus;

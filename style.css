@@ -168,3 +168,21 @@ body.fo-open{overflow:hidden}
 .share-target:active .st-ic{transform:scale(.94)}
 
 
+
+/* 1.3 — horaires de ma mosquée */
+#mosqueRoot{position:fixed;inset:0;z-index:240;display:flex;align-items:flex-end;justify-content:center}
+.mosque-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.mosque-item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid #2f5039;background:#172a1f;color:var(--text);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:700}
+.mosque-item>span{display:flex;flex-direction:column;gap:2px}
+.mosque-item .fine{font-weight:400}
+.mosque-item.on{border-color:var(--green);background:#1d3a28}
+.mosque-item.muted strong{color:var(--muted)}
+.next-prayer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 10px;padding:10px 12px;border-radius:14px;background:#1d3a28;font-size:13px}
+.next-prayer>span:first-child{color:var(--muted)}
+.mosque-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mt{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:12px;background:#ffffff0a;border:1px solid transparent}
+.mt span{font-size:11.5px;color:var(--muted)}
+.mt strong{font-variant-numeric:tabular-nums;font-size:17px}
+.mt.next{border-color:var(--green);background:#1d3a28}
+.mt.sun strong{color:var(--muted);font-weight:600}
+.chip-grid.three{grid-template-columns:repeat(3,1fr)}

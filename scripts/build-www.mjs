@@ -1,13 +1,13 @@
 // Prépare le dossier www/ utilisé par l'app iOS (Capacitor).
 // La version web (GitHub Pages) reste servie depuis la racine du dépôt, sans changement.
-// L'app n'affiche pas d'horaires de prière : mosque_times.json n'est pas embarqué.
+// Horaires de prière : seulement ceux des mosquées de mosques.js (calendriers officiels) ; mosque_times.json n'est pas embarqué.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const out = 'www';
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-for (const file of ['index.html', 'app.js', 'adhkar.js', 'hadiths.js', 'native.js', 'style.css', 'manifest.webmanifest']) {
+for (const file of ['index.html', 'app.js', 'adhkar.js', 'hadiths.js', 'mosques.js', 'native.js', 'style.css', 'manifest.webmanifest']) {
   cpSync(file, `${out}/${file}`);
 }
 cpSync('assets', `${out}/assets`, { recursive: true });
