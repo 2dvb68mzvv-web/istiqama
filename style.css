@@ -177,7 +177,7 @@ body.fo-open{overflow:hidden}
 .mosque-item .fine{font-weight:400}
 .mosque-item.on{border-color:var(--green);background:#1d3a28}
 .mosque-item.muted strong{color:var(--muted)}
-.mosque-sheet{padding-top:0}
+.mosque-sheet{padding-top:0;height:94dvh}
 .mosque-top{position:sticky;top:0;z-index:2;background:#13221a;padding:8px 0 10px;margin:0 -2px;box-shadow:0 10px 12px -12px #000c}
 .mosque-search{display:flex;align-items:center;gap:8px;margin-top:4px;padding:0 12px;border:1px solid #2f5039;border-radius:14px;background:#0f1c15;color:var(--muted)}
 .mosque-search:focus-within{border-color:var(--green)}
