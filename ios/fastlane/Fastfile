@@ -88,7 +88,16 @@ platform :ios do
   # (seul fichier de fiche envoyé ici) et l'envoie à la vérification d'Apple. Publication automatique une fois validée.
   lane :submit do
     key = api_key!
-    version, build = File.read(File.expand_path("SUBMIT", __dir__)).split
+    version, build, mode = File.read(File.expand_path("SUBMIT", __dir__)).split
+    replace = (mode == "remplacer")
+    # Sécurité : si une autre version attend la vérification d'Apple, on ne la touche pas,
+    # sauf demande explicite (troisième mot « remplacer » dans SUBMIT : la version en attente est retirée puis remplacée).
+    app = Spaceship::ConnectAPI::App.find("com.istiqama.quotidien")
+    busy = app.get_app_store_versions(limit: 5).select { |v| %w[WAITING_FOR_REVIEW IN_REVIEW PENDING_DEVELOPER_RELEASE PROCESSING_FOR_APP_STORE PENDING_APPLE_RELEASE].include?(v.app_store_state) }
+    busy.each { |v| UI.important("Version #{v.version_string} : #{v.app_store_state}") }
+    if busy.any? && !replace
+      UI.user_error!("Une autre version est en cours chez Apple : rien n'a été envoyé. Ajouter « remplacer » dans SUBMIT pour la retirer et envoyer #{version} à la place.")
+    end
     notes_dir = File.join(ENV.fetch("RUNNER_TEMP"), "release-metadata", "fr-FR")
     FileUtils.mkdir_p(notes_dir)
     FileUtils.cp(File.expand_path("metadata/fr-FR/release_notes.txt", __dir__), notes_dir)
@@ -105,6 +114,7 @@ platform :ios do
       skip_binary_upload: true,
       skip_screenshots: true,
       submit_for_review: true,
+      reject_if_possible: replace,
       automatic_release: true,
       force: true,
       run_precheck_before_submit: false,
