@@ -21,7 +21,9 @@ on:
 
 jobs:
   build:
-    runs-on: xcode-27  # image GitHub avec Xcode 27 (macOS 27, Apple Silicon)
+    # macos-26 : les Mac « xcode-27 » de GitHub ne prennent plus les tâches depuis le 28/12/2026 (attente puis annulation).
+    # Capacitor 9 se compile avec Xcode 26 (le code iOS 27.1 est protégé par #if canImport) ; Xcode 27 est pris s'il est présent.
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -33,12 +35,13 @@ jobs:
         with:
           node-version: 24
 
-      - name: Choisir Xcode 27 (exigé par Capacitor 9)
+      - name: Choisir Xcode (27 si présent, sinon le plus récent 26.x)
         run: |
           XCODE=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$XCODE" ] || XCODE=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
           if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE"; fi
           xcodebuild -version
-          xcodebuild -version | head -1 | grep -q "Xcode 2[7-9]" || { echo "Xcode 27 introuvable"; ls -d /Applications/Xcode*.app; exit 1; }
+          xcodebuild -version | head -1 | grep -q "Xcode 2[6-9]" || { echo "Xcode 26 ou plus récent introuvable"; ls -d /Applications/Xcode*.app; exit 1; }
 
       - name: Installer et préparer l'app
         run: |
