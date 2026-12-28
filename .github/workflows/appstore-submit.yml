@@ -6,11 +6,12 @@ on:
   workflow_dispatch:
   push:
     branches: [app-store]
-    paths: ['ios/fastlane/SUBMIT']
+    paths: ['ios/fastlane/SUBMIT', '.github/workflows/appstore-submit.yml']
 
 jobs:
   submit:
-    runs-on: xcode-27
+    # La soumission n'a pas besoin de Mac (fastlane deliver passe par l'API App Store Connect) : Linux suffit
+    runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
@@ -27,7 +28,7 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          command -v fastlane || brew install fastlane
+          command -v fastlane || sudo gem install fastlane --no-document
           cd ios
           ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" fastlane submit
       - name: Nettoyer la clé
