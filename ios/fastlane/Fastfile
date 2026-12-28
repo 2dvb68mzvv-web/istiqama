@@ -98,6 +98,22 @@ platform :ios do
     if busy.any? && !replace
       UI.user_error!("Une autre version est en cours chez Apple : rien n'a été envoyé. Ajouter « remplacer » dans SUBMIT pour la retirer et envoyer #{version} à la place.")
     end
+    if busy.any? && replace
+      # deliver change le numéro de version AVANT de retirer la soumission en cours, ce qu'Apple refuse :
+      # on retire donc d'abord la soumission, puis on attend que la version redevienne modifiable.
+      ios = Spaceship::ConnectAPI::Platform::IOS
+      app.get_in_progress_review_submissions(platform: ios).select(&:includes_app_store_version?).each do |sub|
+        sub.cancel_submission
+        UI.important("Retrait de la soumission en cours demandé (#{sub.id})")
+      end
+      40.times do
+        states = app.get_app_store_versions(limit: 5).map(&:app_store_state)
+        break if app.get_in_progress_review_submissions(platform: ios).empty? && (states & %w[WAITING_FOR_REVIEW IN_REVIEW]).empty?
+        UI.message("En attente du retrait (#{states.join(', ')})…")
+        sleep(15)
+      end
+      app.get_app_store_versions(limit: 3).each { |v| UI.important("Après retrait : #{v.version_string} #{v.app_store_state}") }
+    end
     notes_dir = File.join(ENV.fetch("RUNNER_TEMP"), "release-metadata", "fr-FR")
     FileUtils.mkdir_p(notes_dir)
     FileUtils.cp(File.expand_path("metadata/fr-FR/release_notes.txt", __dir__), notes_dir)
