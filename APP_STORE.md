@@ -30,7 +30,7 @@ Ces ajouts servent à passer la règle 4.2 d'Apple (une app doit apporter plus q
 | `privacy.html`, `support.html` | Pages Confidentialité et Assistance, à publier sur GitHub Pages |
 | `resources/` | Icône 1024 px et écran de démarrage (redessinés à partir de l'icône actuelle) |
 
-**Pas de calcul d'horaires** : depuis la 1.3, l'utilisateur peut choisir une des 6 mosquées de la région lyonnaise (mosques.js) pour afficher les horaires publiés par la mosquée ; sinon la carte est masquée et Istiqama sert à suivre sa pratique. Le suivi des 5 prières reste complet (à l'heure ou en retard, lieu, en groupe ou seul, heure réelle). Le site web garde ses horaires de mosquée.
+**Pas de calcul d'horaires** : depuis la 1.3, l'utilisateur peut choisir sa mosquée (mosques.js) pour afficher les horaires publiés par la mosquée. Depuis la 1.4 : 86 mosquées en France et en Suisse (calendriers officiels 2027, générés par `scripts/mosques/2027/build2027.py`), avec une recherche par nom, ville, code postal ou adresse, classées par code postal ; sinon la carte est masquée et Istiqama sert à suivre sa pratique. Le suivi des 5 prières reste complet (à l'heure ou en retard, lieu, en groupe ou seul, heure réelle). Le site web garde ses horaires de mosquée.
 
 Pour retrouver tes données du site dans l'app : exporte une sauvegarde JSON depuis le site, puis restaure-la dans l'app.
 

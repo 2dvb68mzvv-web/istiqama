@@ -1,9 +1,9 @@
-Nouveautés de la version 1.3 :
+Nouveautés de la version 1.4 :
 
-• Horaires de ta mosquée : choisis ta mosquée parmi 6 mosquées de la région lyonnaise (Bourgoin-Jallieu, Lyon 8e, Saint-Priest, Vaulx-en-Velin, Vénissieux, Villefontaine). L'accueil affiche les horaires du jour publiés par la mosquée, la prochaine prière avec un compte à rebours et le Jumu'a du vendredi.
-• Rappels de prière : une notification à l'heure de chaque prière, ou quelques minutes avant. Tu choisis les prières concernées (Réglages, Notifications).
-• Dans l'onglet Religion, l'heure de la mosquée s'affiche sous chaque prière.
+• Horaires de 86 mosquées en France et en Suisse : les calendriers officiels 2027 publiés par chaque mosquée, pour toute l'année.
+• Recherche ta mosquée par son nom, sa ville, son code postal ou son adresse. La liste est classée par code postal, avec le nom complet, la ville et l'adresse de chaque mosquée.
+• L'accueil affiche les horaires du jour, la prochaine prière avec un compte à rebours et le Jumu'a du vendredi.
+• Rappels de prière : à l'heure de chaque prière ou quelques minutes avant (Réglages, Notifications).
 • Ta mosquée n'est pas dans la liste ? Choisis « Pas dans la liste » et la carte disparaît.
-• Petites corrections et améliorations.
 
 Qu'Allah facilite ta constance.
