@@ -117,3 +117,17 @@ platform :ios do
     )
   end
 end
+
+# Lecture seule : état des versions App Store et des derniers builds (se lance quand ios/fastlane/STATUS change).
+platform :ios do
+  lane :status do
+    api_key!
+    app = Spaceship::ConnectAPI::App.find("com.istiqama.quotidien")
+    app.get_app_store_versions(includes: "build", limit: 5).each do |v|
+      UI.important("Version #{v.version_string} : #{v.app_store_state} (build #{v.build&.version || '—'})")
+    end
+    Spaceship::ConnectAPI::Build.all(app_id: app.id, sort: "-uploadedDate", limit: 4).each do |b|
+      UI.important("Build #{b.app_version} (#{b.version}) : #{b.processing_state}")
+    end
+  end
+end

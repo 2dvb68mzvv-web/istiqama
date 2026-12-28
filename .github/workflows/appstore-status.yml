@@ -1,0 +1,35 @@
+# Lecture seule : affiche l'état des versions sur App Store Connect (en attente, en vérification, en vente…).
+# Se lance quand ios/fastlane/STATUS change, ou à la main depuis l'onglet Actions.
+name: App Store — état des versions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [app-store]
+    paths: ['ios/fastlane/STATUS', '.github/workflows/appstore-status.yml']
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: app-store
+      - name: Clé API App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+      - name: État des versions
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          command -v fastlane || sudo gem install fastlane --no-document
+          cd ios
+          ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey.p8" fastlane status
+      - name: Nettoyer la clé
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
