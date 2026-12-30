@@ -33,3 +33,167 @@
 @media(max-width:520px){.friday-card{padding:16px}.friday-header .pill{font-size:9px;padding:5px 7px}.friday-header .h2{font-size:17px}.friday-practice-label strong{font-size:13px}.friday-practice{gap:9px}.friday-card .section-actions>.btn{flex:1;min-width:140px}}
 @media(min-width:740px){main{padding-top:32px}.page-title{font-size:32px}.card{padding:21px}.desktop-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.desktop-columns>.card{margin-bottom:0}.bottom-nav{bottom:22px}}
 @media(max-width:520px){main{padding:20px 14px 120px}.topbar{height:auto;min-height:75px;padding:max(60px, calc(env(safe-area-inset-top) + 12px)) max(16px, env(safe-area-inset-right)) 13px max(16px, env(safe-area-inset-left))}.page-title{font-size:26px}.two-grid{gap:8px}.three-grid{gap:7px}.metric{padding:12px}.card{padding:14px;border-radius:17px}.btn{padding:10px 11px}.counter-buttons .btn{min-width:39px;padding:7px}.big-counter{font-size:31px}.mini-months{gap:5px}.mini-month{padding:6px}.mini-month h4{font-size:10px}.year-mini-grid{gap:2px}.year-mini-grid button{height:7px}.bottom-nav{height:68px}.nav-btn{font-size:9px}.nav-btn svg{width:19px;height:19px}.inline-fields{flex-wrap:wrap}.inline-fields .field{min-width:130px}.subgrid{grid-template-columns:1fr 1fr}}
+/* Tutoriel de premier lancement (app iOS) */
+body.ob-open{overflow:hidden}
+.ob-overlay{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:radial-gradient(ellipse 520px 340px at 50% 8%,#245236 0,transparent 70%),var(--bg);padding:max(18px,calc(env(safe-area-inset-top) + 8px)) 22px max(22px,calc(env(safe-area-inset-bottom) + 10px));animation:obIn .25s ease}
+@keyframes obIn{from{opacity:0}to{opacity:1}}
+.ob-top{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.ob-count{font-size:12px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.ob-skip{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:14px;padding:8px 4px}
+.ob-slide{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:460px;width:100%;margin:0 auto;animation:obSlide .28s ease}
+@keyframes obSlide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.ob-hero{width:92px;height:92px;border-radius:28px;display:flex;align-items:center;justify-content:center;color:var(--green);background:linear-gradient(150deg,#2a5b3b,#163423);border:1px solid #44805a;box-shadow:0 18px 44px #0008;margin-bottom:22px}
+.ob-title{font-size:29px;line-height:1.14;letter-spacing:-.035em;margin:6px 0 10px;font-weight:790}
+.ob-text{color:var(--muted);font-size:15px;margin:0 0 20px}
+.ob-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ob-points li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14px;font-weight:600}
+.ob-pi{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#22402c;color:var(--green)}
+.ob-bottom{max-width:460px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.ob-dots{display:flex;justify-content:center;gap:7px;margin-bottom:6px}
+.ob-dots span{width:7px;height:7px;border-radius:9px;background:#355040;transition:width .2s}
+.ob-dots span.on{width:22px;background:var(--green)}
+.ob-nav{display:flex;gap:10px}
+.ob-nav .btn.outline{flex:0 0 54px;display:inline-flex;align-items:center;justify-content:center}
+.ob-main{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:16px;border-radius:15px}
+@media(max-height:700px){.ob-hero{width:70px;height:70px;border-radius:22px;margin-bottom:14px}.ob-title{font-size:24px}.ob-text{margin-bottom:12px;font-size:14px}.ob-points{gap:7px}.ob-points li{padding:8px 11px;font-size:13px}}
+/* Visite guidée */
+#obRoot{--safe-top:max(50px,env(safe-area-inset-top))}
+.tour-block{position:fixed;inset:0;z-index:200}
+.tour-hole{position:fixed;z-index:201;border-radius:18px;box-shadow:0 0 0 2px var(--green),0 0 0 9999px rgba(4,10,7,.78);pointer-events:none;transition:top .35s ease,left .35s ease,width .35s ease,height .35s ease,opacity .2s;opacity:0}
+.tour-card{position:fixed;z-index:202;left:14px;right:14px;bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));max-width:520px;margin:0 auto;background:linear-gradient(150deg,#1d3a27,#13251a);border:1px solid #44805a;border-radius:22px;padding:16px 18px 18px;box-shadow:0 20px 50px #000b;animation:obSlide .28s ease}
+.tour-card.at-top{bottom:auto;top:max(50px,calc(env(safe-area-inset-top) + 8px))}
+.tour-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.tour-title{font-size:20px;margin:2px 0 6px;letter-spacing:-.02em}
+.tour-text{color:#cfe2d4;font-size:14px;margin:0 0 14px;line-height:1.45}
+.tour-logo{width:96px;height:96px;border-radius:24px;margin-bottom:20px;box-shadow:0 18px 44px #0008}
+/* ===== 1.2 : surérogatoires, adhkar, tasbih, badges ===== */
+.chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip-toggle{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:13px;padding:10px 11px;font-size:13px;font-weight:600;min-height:48px}
+.chip-toggle.on{border-color:var(--green-deep);background:#1f3d29}
+.chip-check{flex:none;width:22px;height:22px;border-radius:7px;border:1px solid #547258;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0c2011}
+.chip-toggle.on .chip-check{background:var(--green);border-color:var(--green)}
+.adhkar-grid{display:flex;flex-direction:column;gap:9px}
+.adhkar-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:15px;padding:12px 13px}
+.adhkar-btn.done{border-color:var(--green-deep);background:#1f3d29}
+.adhkar-ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#22402c;color:var(--green)}
+.adhkar-txt{flex:1;display:flex;flex-direction:column}
+.tasbih-open{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+body.fo-open{overflow:hidden}
+.full-overlay{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;background:var(--bg);padding:max(12px,calc(env(safe-area-inset-top) + 4px)) 0 0;animation:obIn .2s ease}
+.fo-top{display:flex;align-items:center;gap:12px;padding:6px 16px 10px;max-width:640px;width:100%;margin:0 auto}
+.fo-title{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.fo-progress{height:4px;background:#22362a;max-width:640px;width:calc(100% - 32px);margin:0 auto 6px;border-radius:9px;overflow:hidden}
+.fo-progress span{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .3s}
+.fo-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 16px max(24px,calc(env(safe-area-inset-bottom) + 16px));max-width:640px;width:100%;margin:0 auto}
+.dhikr-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;scroll-margin-top:10px}
+.dhikr-card.finished{opacity:.62}
+.dhikr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ar{font-family:"Geeza Pro","Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:24px;line-height:2;text-align:right;margin:4px 0 10px;color:#f4fbf3}
+.translit{font-style:italic;color:#cfe2d4;font-size:13.5px;margin:0 0 8px}
+.fr{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.dhikr-foot{margin-bottom:10px}
+.dhikr-count{width:100%;min-height:58px;border-radius:16px;border:1px solid var(--green-deep);background:#21442d;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:manipulation}
+.dhikr-count:active{transform:scale(.985);background:#28553a}
+.dhikr-count .dc-n{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.dhikr-count .dc-l{font-size:11px;color:#b9d6c0}
+.dhikr-count.fin{background:transparent;border-color:var(--line);color:var(--green);font-weight:800;opacity:1}
+.adhkar-end{text-align:center;padding:18px 8px}
+.tasbih .fo-top{padding-bottom:4px}
+.tasbih-seg{max-width:340px;margin:2px auto 8px;width:calc(100% - 32px)}
+.tasbih-phrase{min-height:78px;text-align:center;padding:0 20px;display:flex;flex-direction:column;justify-content:center}
+.tasbih-phrase .ar{text-align:center;font-size:30px;margin:0;line-height:1.6}
+.tasbih-phrase .translit{margin:0}
+.tasbih-pad{position:relative;align-self:center;width:min(76vw,330px);height:min(76vw,330px);border-radius:50%;border:none;background:radial-gradient(circle at 50% 35%,#2b5a3b,#152b1d 70%);box-shadow:0 24px 60px #0009,inset 0 1px 0 #ffffff14;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;margin:6px auto 0}
+.tasbih-pad:active{transform:scale(.985)}
+.tasbih-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tasbih-ring circle{fill:none;stroke-width:5}
+.tr-bg{stroke:#ffffff12}
+.tr-fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dasharray .15s}
+.tasbih-n{font-size:78px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.tasbih-goal{color:var(--muted);font-size:13px;font-weight:600;margin-top:6px}
+.tasbih-info{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.tasbih-modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 16px max(18px,calc(env(safe-area-inset-bottom) + 10px))}
+.chip{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700}
+.chip.on{background:var(--green);border-color:var(--green);color:#0c2011}
+.streak-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid #ffffff0b}
+.streak-ic{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#22402c;color:var(--green)}
+.streak-main{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.streak-cur{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;background:#1c2c21;border-radius:999px;padding:5px 10px;font-size:13px}
+.streak-cur.on{color:#ffc56b;background:#3a2f17}
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.badge-tile{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:.7}
+.badge-tile.got{opacity:1;border-color:#5c5532;background:linear-gradient(160deg,#2d2b1a,#1b2a1f)}
+.badge-medal{position:relative;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#24372a;color:var(--muted)}
+.badge-tile.got .badge-medal{background:linear-gradient(150deg,#e8d29a,#a8873f);color:#2a210b}
+.badge-lvl{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#0c1511;color:var(--gold);border:1px solid #5c5532;border-radius:999px;font-size:9.5px;font-weight:800;padding:1px 6px;white-space:nowrap}
+.badge-name{font-size:11.5px;font-weight:700;line-height:1.25;margin-top:4px;min-height:29px;display:flex;align-items:center}
+.badge-bar{width:100%;height:4px;background:#ffffff12;border-radius:9px;overflow:hidden}
+.badge-bar span{display:block;height:100%;background:var(--green)}
+.badge-tile.got .badge-bar span{background:var(--gold)}
+#celebrateRoot,#whatsnewRoot{position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;padding:22px}
+.celebrate-back{position:absolute;inset:0;background:rgba(4,10,7,.78);animation:obIn .2s ease}
+.celebrate-card{position:relative;width:100%;max-width:380px;background:linear-gradient(160deg,#1f3a28,#13241a);border:1px solid #44805a;border-radius:26px;padding:26px 22px 20px;text-align:center;box-shadow:0 30px 70px #000c;animation:popIn .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.celebrate-medal{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#f1dca4,#a8873f);color:#2a210b;box-shadow:0 0 0 8px #d9c79722,0 18px 40px #0008}
+.whatsnew{text-align:left}
+.wn-points{margin:12px 0 18px}
+.wn-points li{align-items:flex-start}
+.wn-points li>span:last-child{display:flex;flex-direction:column}
+/* Hadith du jour */
+.hadith-card{background:linear-gradient(160deg,#1c3a27,#132619);border-color:#3e6e4f}
+.hadith-fr{font-size:16.5px;line-height:1.55;font-weight:600;margin:12px 0 10px;padding-left:14px;border-left:3px solid var(--green);color:#f1f8f1}
+.hadith-ar{font-size:22px;margin:4px 0 10px}
+.hadith-src{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.hadith-src strong{color:var(--green);font-weight:700}
+.hadith-share{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.link-btn{border:0;background:transparent;color:var(--green);font-weight:700;font-size:13px;padding:4px 0}
+/* Feuille de partage */
+#shareRoot{position:fixed;inset:0;z-index:240;display:flex;align-items:flex-end;justify-content:center}
+.share-sheet{position:relative;width:100%;max-width:560px;max-height:94dvh;overflow:auto;background:#13221a;border:1px solid #2f5039;border-bottom:0;border-radius:26px 26px 0 0;padding:8px 18px max(18px,calc(env(safe-area-inset-bottom) + 12px));box-shadow:0 -20px 60px #000a;animation:sheetUp .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.share-grab{width:40px;height:5px;border-radius:9px;background:#ffffff26;margin:2px auto 10px}
+.share-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.share-preview{display:flex;justify-content:center;margin-bottom:16px}
+.share-preview img{height:190px;border-radius:14px;box-shadow:0 10px 30px #0008;border:1px solid #ffffff1a}
+.share-loading{height:190px;width:107px;border-radius:14px;background:#1d3325;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);padding:8px}
+.share-targets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.share-target{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:transparent;color:var(--text);padding:6px 0}
+.share-target .st-ic{width:62px;height:62px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.share-target.snap .st-ic{background:#FFFC00;color:#111}
+.share-target.wa .st-ic{background:#25D366;color:#fff}
+.share-target.imsg .st-ic{background:#34C759;color:#fff}
+.share-target .st-label{font-size:13px;font-weight:700}
+.share-target .st-sub{font-size:10.5px;color:var(--muted);margin-top:-4px}
+.share-target:disabled{opacity:.45}
+.share-target:active .st-ic{transform:scale(.94)}
+
+
+
+/* 1.3 — horaires de ma mosquée */
+#mosqueRoot{position:fixed;inset:0;z-index:240;display:flex;align-items:flex-end;justify-content:center}
+.mosque-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.mosque-item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid #2f5039;background:#172a1f;color:var(--text);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:700}
+.mosque-item>span{display:flex;flex-direction:column;gap:2px}
+.mosque-item .fine{font-weight:400}
+.mosque-item.on{border-color:var(--green);background:#1d3a28}
+.mosque-item.muted strong{color:var(--muted)}
+.mosque-sheet{padding-top:0;height:94dvh}
+.mosque-top{position:sticky;top:0;z-index:2;background:#13221a;padding:8px 0 10px;margin:0 -2px;box-shadow:0 10px 12px -12px #000c}
+.mosque-search{display:flex;align-items:center;gap:8px;margin-top:4px;padding:0 12px;border:1px solid #2f5039;border-radius:14px;background:#0f1c15;color:var(--muted)}
+.mosque-search:focus-within{border-color:var(--green)}
+.mosque-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:16px;padding:12px 0}
+.mosque-search input::-webkit-search-cancel-button{filter:invert(.7)}
+.mosque-item .mi-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mosque-item .mi-ar{font-family:"Geeza Pro","Noto Naskh Arabic",serif;font-size:15px;font-weight:400;color:var(--muted);align-self:flex-start}
+.mosque-item .mi-city{font-size:13.5px;font-weight:600;color:var(--green)}
+.mosque-item .mi-addr{font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.35}
+.mosque-item .mi-check{flex:none;font-size:17px;color:var(--green)}
+.next-prayer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 10px;padding:10px 12px;border-radius:14px;background:#1d3a28;font-size:13px}
+.next-prayer>span:first-child{color:var(--muted)}
+.mosque-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mt{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:12px;background:#ffffff0a;border:1px solid transparent}
+.mt span{font-size:11.5px;color:var(--muted)}
+.mt strong{font-variant-numeric:tabular-nums;font-size:17px}
+.mt.next{border-color:var(--green);background:#1d3a28}
+.mt.sun strong{color:var(--muted);font-weight:600}
+.chip-grid.three{grid-template-columns:repeat(3,1fr)}
