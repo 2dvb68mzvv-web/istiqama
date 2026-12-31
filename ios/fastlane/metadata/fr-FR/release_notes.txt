@@ -1,9 +1,9 @@
-Nouveautés de la version 1.4 :
+Nouveautés de la version 1.5 :
 
-• Horaires de 86 mosquées en France et en Suisse : les calendriers officiels 2027 publiés par chaque mosquée, pour toute l'année.
-• Recherche ta mosquée par son nom, sa ville, son code postal ou son adresse. La liste est classée par code postal, avec le nom complet, la ville et l'adresse de chaque mosquée.
-• L'accueil affiche les horaires du jour, la prochaine prière avec un compte à rebours et le Jumu'a du vendredi.
-• Rappels de prière : à l'heure de chaque prière ou quelques minutes avant (Réglages, Notifications).
-• Ta mosquée n'est pas dans la liste ? Choisis « Pas dans la liste » et la carte disparaît.
+• Lis la sourate Al-Kahf directement dans l'app : le vendredi, touche « Lire » à côté de « Lire la sourate Al-Kahf ». Texte arabe Uthmani (lecture Hafs) vérifié verset par verset, avec les signes de pause.
+• Taille du texte réglable, et l'app te propose de reprendre au verset où tu t'es arrêté.
+• À la fin, « J'ai terminé la sourate » coche la case Al-Kahf de ton vendredi.
+• La fenêtre « Choisir ma mosquée » ne bouge plus pendant que tu tapes ta recherche.
+• L'heure du lever du soleil (Chourouq) de ta mosquée s'affiche dans l'onglet Religion.
 
 Qu'Allah facilite ta constance.

@@ -197,3 +197,18 @@ body.fo-open{overflow:hidden}
 .mt.next{border-color:var(--green);background:#1d3a28}
 .mt.sun strong{color:var(--muted);font-weight:600}
 .chip-grid.three{grid-template-columns:repeat(3,1fr)}
+/* Lecture de la sourate Al-Kahf (1.5) */
+@font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/amiri-quran-arabic.woff2") format("woff2");unicode-range:U+20,U+A0,U+60C,U+615,U+617-61B,U+61E-61F,U+621-63A,U+640-658,U+65C,U+660-669,U+66E-671,U+67A,U+6A1,U+6BA,U+6CC,U+6D6-6ED,U+6F0-6F9,U+8F0-8F3,U+200C-200E,U+FD3E-FD3F,U+FDFA,U+FDFD}
+.kahf-read{flex:none;margin-inline-start:auto;margin-inline-end:8px;padding:7px 11px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.kahf-size{display:flex;gap:6px}
+.kahf-size button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:12px;min-width:44px;height:40px;font:inherit;font-weight:700;font-size:14px}
+.kahf .fo-scroll{padding-top:4px}
+.kahf-resume{margin:4px 0 14px}
+.kahf-head{text-align:center;margin:6px 0 4px}
+.kahf-head span{display:inline-block;font-family:"Amiri Quran","Geeza Pro",serif;font-size:24px;color:var(--gold);padding:4px 26px;border:1px solid #d9c79755;border-radius:999px;background:#d9c7970d}
+.kahf-basmala{text-align:center;font-family:"Amiri Quran","Geeza Pro",serif;font-size:27px;line-height:2;color:var(--text);margin:8px 0 6px}
+.kahf-text{font-family:"Amiri Quran","Geeza Pro",serif;line-height:2.25;text-align:justify;text-align-last:right;color:var(--text);word-spacing:.04em;padding:4px 2px 10px}
+.kahf-text .ayah{border-radius:8px;transition:background .3s}
+.kahf-text .ayah-no{color:var(--green);font-size:1em;margin:0 .12em;white-space:nowrap}
+.kahf-end{margin:22px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.kahf-source{text-align:center;margin-top:14px;color:var(--muted)}
