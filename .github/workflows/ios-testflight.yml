@@ -1,4 +1,4 @@
-# Relance : 2026-12-31 14:40 UTC
+# Relance : 2026-12-31 15:35 UTC
 # Compile l'app iOS sur un Mac de GitHub et l'envoie sur TestFlight / App Store Connect.
 # Lancement manuel : onglet Actions → « iOS — envoi sur TestFlight » → Run workflow.
 # Secrets à créer dans Settings → Secrets and variables → Actions :
@@ -24,7 +24,8 @@ jobs:
   build:
     # macos-26 : les Mac « xcode-27 » de GitHub ne prennent plus les tâches depuis le 28/12/2026 (attente puis annulation).
     # Capacitor 9 se compile avec Xcode 26 (le code iOS 27.1 est protégé par #if canImport) ; Xcode 27 est pris s'il est présent.
-    runs-on: macos-26
+    # 31/12/2026 : les Mac Apple Silicon de GitHub manquent (« capacity constraints ») ; macos-26-intel = même image (Xcode 26.x) sur Mac Intel.
+    runs-on: macos-26-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
