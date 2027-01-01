@@ -1,0 +1,113 @@
+# Sourate Al-Kahf : phonétique générée par scripts/quran/translit.py à partir du texte Tanzil.
+# Une ligne par verset (B = basmala). Ne pas modifier à la main : relancer le script.
+B|Bismi-llâhi-r-raḥmâni-r-raḥîm
+1|Al-ḥamdu lillâhi-lladhî anzala ‘alâ ‘abdihi-l-kitâba wa lam yaj‘al lahû ‘iwajâ
+2|Qayyiman liyundhira ba’san shadîdan min ladunhu wa yubashshira-l-mu’minîna-lladhîna ya‘malûna-ṣ-ṣâliḥâti anna lahum ajran ḥasanâ
+3|Mâkithîna fîhi abadâ
+4|Wa yundhira-lladhîna qâlu-ttakhadha-llâhu waladâ
+5|Mâ lahum bihî min ‘ilmin wa lâ li-âbâ’ihim, kaburat kalimatan takhruju min afwâhihim, in yaqûlûna illâ kadhibâ
+6|Fala‘allaka bâkhi‘un nafsaka ‘alâ âthârihim in lam yu’minû bihâdha-l-ḥadîthi asafâ
+7|Innâ ja‘alnâ mâ ‘ala-l-arḍi zînatan lahâ linabluwahum ayyuhum aḥsanu ‘amalâ
+8|Wa innâ lajâ‘ilûna mâ ‘alayhâ ṣa‘îdan juruzâ
+9|Am ḥasibta anna aṣḥâba-l-kahfi wa-r-raqîmi kânû min âyâtinâ ‘ajabâ
+10|Idh awa-l-fityatu ila-l-kahfi faqâlû rabbanâ âtinâ min ladunka raḥmatan wa hayyi’ lanâ min amrinâ rashadâ
+11|Faḍarabnâ ‘alâ âdhânihim fi-l-kahfi sinîna ‘adadâ
+12|Thumma ba‘athnâhum lina‘lama ayyu-l-ḥizbayni aḥṣâ limâ labithû amadâ
+13|Naḥnu naquṣṣu ‘alayka naba’ahum bi-l-ḥaqq, innahum fityatun âmanû birabbihim wa zidnâhum hudâ
+14|Wa rabaṭnâ ‘alâ qulûbihim idh qâmû faqâlû rabbunâ rabbu-s-samâwâti wa-l-arḍi lan nad‘uwa min dûnihî ilâhâ, laqad qulnâ idhan shaṭaṭâ
+15|Hâ’ulâ’i qawmuna-ttakhadhû min dûnihî âlihah, lawlâ ya’tûna ‘alayhim bisulṭânin bayyin, faman aẓlamu mimmani-ftarâ ‘ala-llâhi kadhibâ
+16|Wa idhi-‘tazaltumûhum wa mâ ya‘budûna illa-llâha fa’wû ila-l-kahfi yanshur lakum rabbukum min raḥmatihî wa yuhayyi’ lakum min amrikum mirfaqâ
+17|Wa tara-sh-shamsa idhâ ṭala‘at tazâwaru ‘an kahfihim dhâta-l-yamîni wa idhâ gharabat taqriḍuhum dhâta-sh-shimâli wa hum fî fajwatin minh, dhâlika min âyâti-llâh, man yahdi-llâhu fahuwa-l-muhtad, wa man yuḍlil falan tajida lahû waliyyan murshidâ
+18|Wa taḥsabuhum ayqâẓan wa hum ruqûd, wa nuqallibuhum dhâta-l-yamîni wa dhâta-sh-shimâl, wa kalbuhum bâsiṭun dhirâ‘ayhi bi-l-waṣîd, lawi-ṭṭala‘ta ‘alayhim lawallayta minhum firâran wa lamuli’ta minhum ru‘bâ
+19|Wa kadhâlika ba‘athnâhum liyatasâ’alû baynahum, qâla qâ’ilun minhum kam labithtum, qâlû labithnâ yawman aw ba‘ḍa yawm, qâlû rabbukum a‘lamu bimâ labithtum fa-b‘athû aḥadakum biwariqikum hâdhihî ila-l-madînati falyanẓur ayyuhâ azkâ ṭa‘âman falya’tikum birizqin minhu walyatalaṭṭaf wa lâ yush‘iranna bikum aḥadâ
+20|Innahum in yaẓharû ‘alaykum yarjumûkum aw yu‘îdûkum fî millatihim wa lan tufliḥû idhan abadâ
+21|Wa kadhâlika a‘tharnâ ‘alayhim liya‘lamû anna wa‘da-llâhi ḥaqqun wa anna-s-sâ‘ata lâ rayba fîhâ idh yatanâza‘ûna baynahum amrahum, faqâlu-bnû ‘alayhim bunyânâ, rabbuhum a‘lamu bihim, qâla-lladhîna ghalabû ‘alâ amrihim lanattakhidhanna ‘alayhim masjidâ
+22|Sayaqûlûna thalâthatun râbi‘uhum kalbuhum wa yaqûlûna khamsatun sâdisuhum kalbuhum rajman bi-l-ghayb, wa yaqûlûna sab‘atun wa thâminuhum kalbuhum, qul rabbî a‘lamu bi‘iddatihim mâ ya‘lamuhum illâ qalîl, falâ tumâri fîhim illâ mirâ’an ẓâhiran wa lâ tastafti fîhim minhum aḥadâ
+23|Wa lâ taqûlanna lishay’in innî fâ‘ilun dhâlika ghadâ
+24|Illâ an yashâ’a-llâh, wa-dhkur rabbaka idhâ nasîta wa qul ‘asâ an yahdiyani rabbî li-aqraba min hâdhâ rashadâ
+25|Wa labithû fî kahfihim thalâtha mi’atin sinîna wa-zdâdû tis‘â
+26|Quli-llâhu a‘lamu bimâ labithû, lahû ghaybu-s-samâwâti wa-l-arḍ, abṣir bihî wa asmi‘, mâ lahum min dûnihî min waliyyin wa lâ yushriku fî ḥukmihî aḥadâ
+27|Wa-tlu mâ ûḥiya ilayka min kitâbi rabbik, lâ mubaddila likalimâtihî wa lan tajida min dûnihî multaḥadâ
+28|Wa-ṣbir nafsaka ma‘a-lladhîna yad‘ûna rabbahum bi-l-ghadâti wa-l-‘ashiyyi yurîdûna wajhah, wa lâ ta‘du ‘aynâka ‘anhum turîdu zînata-l-ḥayâti-d-dunyâ, wa lâ tuṭi‘ man aghfalnâ qalbahû ‘an dhikrinâ wa-ttaba‘a hawâhu wa kâna amruhû furuṭâ
+29|Wa quli-l-ḥaqqu min rabbikum, faman shâ’a falyu’min wa man shâ’a falyakfur, innâ a‘tadnâ li-ẓ-ẓâlimîna nâran aḥâṭa bihim surâdiquhâ, wa in yastaghîthû yughâthû bimâ’in ka-l-muhli yashwi-l-wujûh, bi’sa-sh-sharâbu wa sâ’at murtafaqâ
+30|Inna-lladhîna âmanû wa ‘amilu-ṣ-ṣâliḥâti innâ lâ nuḍî‘u ajra man aḥsana ‘amalâ
+31|Ulâ’ika lahum jannâtu ‘adnin tajrî min taḥtihimu-l-anhâru yuḥallawna fîhâ min asâwira min dhahabin wa yalbasûna thiyâban khuḍran min sundusin wa istabraqin muttaki’îna fîhâ ‘ala-l-arâ’ik, ni‘ma-th-thawâbu wa ḥasunat murtafaqâ
+32|Wa-ḍrib lahum mathalan rajulayni ja‘alnâ li-aḥadihimâ jannatayni min a‘nâbin wa ḥafafnâhumâ binakhlin wa ja‘alnâ baynahumâ zar‘â
+33|Kilta-l-jannatayni âtat ukulahâ wa lam taẓlim minhu shay’â, wa fajjarnâ khilâlahumâ naharâ
+34|Wa kâna lahû thamarun faqâla liṣâḥibihî wa huwa yuḥâwiruhû ana aktharu minka mâlan wa a‘azzu nafarâ
+35|Wa dakhala jannatahû wa huwa ẓâlimun linafsihî qâla mâ aẓunnu an tabîda hâdhihî abadâ
+36|Wa mâ aẓunnu-s-sâ‘ata qâ’imatan wa la-in rudidtu ilâ rabbî la-ajidanna khayran minhâ munqalabâ
+37|Qâla lahû ṣâḥibuhû wa huwa yuḥâwiruhû akafarta bi-lladhî khalaqaka min turâbin thumma min nuṭfatin thumma sawwâka rajulâ
+38|Lâkinna huwa-llâhu rabbî wa lâ ushriku birabbî aḥadâ
+39|Wa lawlâ idh dakhalta jannataka qulta mâ shâ’a-llâhu lâ quwwata illâ bi-llâh, in tarani ana aqalla minka mâlan wa waladâ
+40|Fa‘asâ rabbî an yu’tiyani khayran min jannatika wa yursila ‘alayhâ ḥusbânan mina-s-samâ’i fatuṣbiḥa ṣa‘îdan zalaqâ
+41|Aw yuṣbiḥa mâ’uhâ ghawran falan tastaṭî‘a lahû ṭalabâ
+42|Wa uḥîṭa bithamarihî fa-aṣbaḥa yuqallibu kaffayhi ‘alâ mâ anfaqa fîhâ wa hiya khâwiyatun ‘alâ ‘urûshihâ wa yaqûlu yâ laytanî lam ushrik birabbî aḥadâ
+43|Wa lam takun lahû fi’atun yanṣurûnahû min dûni-llâhi wa mâ kâna muntaṣirâ
+44|Hunâlika-l-walâyatu lillâhi-l-ḥaqq, huwa khayrun thawâban wa khayrun ‘uqbâ
+45|Wa-ḍrib lahum mathala-l-ḥayâti-d-dunyâ kamâ’in anzalnâhu mina-s-samâ’i fa-khtalaṭa bihî nabâtu-l-arḍi fa-aṣbaḥa hashîman tadhrûhu-r-riyâḥ, wa kâna-llâhu ‘alâ kulli shay’in muqtadirâ
+46|Al-mâlu wa-l-banûna zînatu-l-ḥayâti-d-dunyâ, wa-l-bâqiyâtu-ṣ-ṣâliḥâtu khayrun ‘inda rabbika thawâban wa khayrun amalâ
+47|Wa yawma nusayyiru-l-jibâla wa tara-l-arḍa bârizatan wa ḥasharnâhum falam nughâdir minhum aḥadâ
+48|Wa ‘uriḍû ‘alâ rabbika ṣaffan laqad ji’tumûnâ kamâ khalaqnâkum awwala marrah, bal za‘amtum allan naj‘ala lakum maw‘idâ
+49|Wa wuḍi‘a-l-kitâbu fatara-l-mujrimîna mushfiqîna mimmâ fîhi wa yaqûlûna yâ waylatanâ mâli hâdha-l-kitâbi lâ yughâdiru ṣaghîratan wa lâ kabîratan illâ aḥṣâhâ, wa wajadû mâ ‘amilû ḥâḍirâ, wa lâ yaẓlimu rabbuka aḥadâ
+50|Wa idh qulnâ li-l-malâ’ikati-sjudû li-âdama fasajadû illâ iblîsa kâna mina-l-jinni fafasaqa ‘an amri rabbih, afatattakhidhûnahû wa dhurriyyatahû awliyâ’a min dûnî wa hum lakum ‘aduww, bi’sa li-ẓ-ẓâlimîna badalâ
+51|Mâ ashhadtuhum khalqa-s-samâwâti wa-l-arḍi wa lâ khalqa anfusihim wa mâ kuntu muttakhidha-l-muḍillîna ‘aḍudâ
+52|Wa yawma yaqûlu nâdû shurakâ’iya-lladhîna za‘amtum fada‘awhum falam yastajîbû lahum wa ja‘alnâ baynahum mawbiqâ
+53|Wa ra’a-l-mujrimûna-n-nâra faẓannû annahum muwâqi‘ûhâ wa lam yajidû ‘anhâ maṣrifâ
+54|Wa laqad ṣarrafnâ fî hâdha-l-qur’âni li-n-nâsi min kulli mathal, wa kâna-l-insânu akthara shay’in jadalâ
+55|Wa mâ mana‘a-n-nâsa an yu’minû idh jâ’ahumu-l-hudâ wa yastaghfirû rabbahum illâ an ta’tiyahum sunnatu-l-awwalîna aw ya’tiyahumu-l-‘adhâbu qubulâ
+56|Wa mâ nursilu-l-mursalîna illâ mubashshirîna wa mundhirîn, wa yujâdilu-lladhîna kafarû bi-l-bâṭili liyudḥiḍû bihi-l-ḥaqq, wa-ttakhadhû âyâtî wa mâ undhirû huzuwâ
+57|Wa man aẓlamu mimman dhukkira bi-âyâti rabbihî fa-a‘raḍa ‘anhâ wa nasiya mâ qaddamat yadâh, innâ ja‘alnâ ‘alâ qulûbihim akinnatan an yafqahûhu wa fî âdhânihim waqrâ, wa in tad‘uhum ila-l-hudâ falan yahtadû idhan abadâ
+58|Wa rabbuka-l-ghafûru dhu-r-raḥmah, law yu’âkhidhuhum bimâ kasabû la‘ajjala lahumu-l-‘adhâb, bal lahum maw‘idun lan yajidû min dûnihî maw’ilâ
+59|Wa tilka-l-qurâ ahlaknâhum lammâ ẓalamû wa ja‘alnâ limahlikihim maw‘idâ
+60|Wa idh qâla mûsâ lifatâhu lâ abraḥu ḥattâ ablugha majma‘a-l-baḥrayni aw amḍiya ḥuqubâ
+61|Falammâ balaghâ majma‘a baynihimâ nasiyâ ḥûtahumâ fa-ttakhadha sabîlahû fi-l-baḥri sarabâ
+62|Falammâ jâwazâ qâla lifatâhu âtinâ ghadâ’anâ laqad laqînâ min safarinâ hâdhâ naṣabâ
+63|Qâla ara’ayta idh awaynâ ila-ṣ-ṣakhrati fa-innî nasîtu-l-ḥûta wa mâ ansânîhu illa-sh-shayṭânu an adhkurah, wa-ttakhadha sabîlahû fi-l-baḥri ‘ajabâ
+64|Qâla dhâlika mâ kunnâ nabgh, fa-rtaddâ ‘alâ âthârihimâ qaṣaṣâ
+65|Fawajadâ ‘abdan min ‘ibâdinâ âtaynâhu raḥmatan min ‘indinâ wa ‘allamnâhu min ladunnâ ‘ilmâ
+66|Qâla lahû mûsâ hal attabi‘uka ‘alâ an tu‘allimani mimmâ ‘ullimta rushdâ
+67|Qâla innaka lan tastaṭî‘a ma‘iya ṣabrâ
+68|Wa kayfa taṣbiru ‘alâ mâ lam tuḥiṭ bihî khubrâ
+69|Qâla satajidunî in shâ’a-llâhu ṣâbiran wa lâ a‘ṣî laka amrâ
+70|Qâla fa-ini-ttaba‘tanî falâ tas’alnî ‘an shay’in ḥattâ uḥditha laka minhu dhikrâ
+71|Fa-nṭalaqâ ḥattâ idhâ rakibâ fi-s-safînati kharaqahâ, qâla akharaqtahâ litughriqa ahlahâ laqad ji’ta shay’an imrâ
+72|Qâla alam aqul innaka lan tastaṭî‘a ma‘iya ṣabrâ
+73|Qâla lâ tu’âkhidhnî bimâ nasîtu wa lâ turhiqnî min amrî ‘usrâ
+74|Fa-nṭalaqâ ḥattâ idhâ laqiyâ ghulâman faqatalahû qâla aqatalta nafsan zakiyyatan bighayri nafsin laqad ji’ta shay’an nukrâ
+75|Qâla alam aqul laka innaka lan tastaṭî‘a ma‘iya ṣabrâ
+76|Qâla in sa’altuka ‘an shay’in ba‘dahâ falâ tuṣâḥibnî, qad balaghta min ladunnî ‘udhrâ
+77|Fa-nṭalaqâ ḥattâ idhâ atayâ ahla qaryatini-staṭ‘amâ ahlahâ fa-abaw an yuḍayyifûhumâ fawajadâ fîhâ jidâran yurîdu an yanqaḍḍa fa-aqâmah, qâla law shi’ta lattakhadhta ‘alayhi ajrâ
+78|Qâla hâdhâ firâqu baynî wa baynik, sa’unabbi’uka bita’wîli mâ lam tastaṭi‘ ‘alayhi ṣabrâ
+79|Amma-s-safînatu fakânat limasâkîna ya‘malûna fi-l-baḥri fa-aradtu an a‘îbahâ wa kâna warâ’ahum malikun ya’khudhu kulla safînatin ghaṣbâ
+80|Wa amma-l-ghulâmu fakâna abawâhu mu’minayni fakhashînâ an yurhiqahumâ ṭughyânan wa kufrâ
+81|Fa-aradnâ an yubdilahumâ rabbuhumâ khayran minhu zakâtan wa aqraba ruḥmâ
+82|Wa amma-l-jidâru fakâna lighulâmayni yatîmayni fi-l-madînati wa kâna taḥtahû kanzun lahumâ wa kâna abûhumâ ṣâliḥan fa-arâda rabbuka an yablughâ ashuddahumâ wa yastakhrijâ kanzahumâ raḥmatan min rabbik, wa mâ fa‘altuhû ‘an amrî, dhâlika ta’wîlu mâ lam tasṭi‘ ‘alayhi ṣabrâ
+83|Wa yas’alûnaka ‘an dhi-l-qarnayn, qul sa’atlû ‘alaykum minhu dhikrâ
+84|Innâ makkannâ lahû fi-l-arḍi wa âtaynâhu min kulli shay’in sababâ
+85|Fa-atba‘a sababâ
+86|Ḥattâ idhâ balagha maghriba-sh-shamsi wajadahâ taghrubu fî ‘aynin ḥami’atin wa wajada ‘indahâ qawmâ, qulnâ yâ dha-l-qarnayni immâ an tu‘adhdhiba wa immâ an tattakhidha fîhim ḥusnâ
+87|Qâla ammâ man ẓalama fasawfa nu‘adhdhibuhû thumma yuraddu ilâ rabbihî fayu‘adhdhibuhû ‘adhâban nukrâ
+88|Wa ammâ man âmana wa ‘amila ṣâliḥan falahû jazâ’ani-l-ḥusnâ, wa sanaqûlu lahû min amrinâ yusrâ
+89|Thumma atba‘a sababâ
+90|Ḥattâ idhâ balagha maṭli‘a-sh-shamsi wajadahâ taṭlu‘u ‘alâ qawmin lam naj‘al lahum min dûnihâ sitrâ
+91|Kadhâlika wa qad aḥaṭnâ bimâ ladayhi khubrâ
+92|Thumma atba‘a sababâ
+93|Ḥattâ idhâ balagha bayna-s-saddayni wajada min dûnihimâ qawman lâ yakâdûna yafqahûna qawlâ
+94|Qâlû yâ dha-l-qarnayni inna ya’jûja wa ma’jûja mufsidûna fi-l-arḍi fahal naj‘alu laka kharjan ‘alâ an taj‘ala baynanâ wa baynahum saddâ
+95|Qâla mâ makkannî fîhi rabbî khayrun fa-a‘înûnî biquwwatin aj‘al baynakum wa baynahum radmâ
+96|Âtûnî zubara-l-ḥadîd, ḥattâ idhâ sâwâ bayna-ṣ-ṣadafayni qâla-nfukhû, ḥattâ idhâ ja‘alahû nâran qâla âtûnî ufrigh ‘alayhi qiṭrâ
+97|Fama-sṭâ‘û an yaẓharûhu wa ma-staṭâ‘û lahû naqbâ
+98|Qâla hâdhâ raḥmatun min rabbî, fa-idhâ jâ’a wa‘du rabbî ja‘alahû dakkâ’, wa kâna wa‘du rabbî ḥaqqâ
+99|Wa taraknâ ba‘ḍahum yawma’idhin yamûju fî ba‘ḍ, wa nufikha fi-ṣ-ṣûri fajama‘nâhum jam‘â
+100|Wa ‘araḍnâ jahannama yawma’idhin li-l-kâfirîna ‘arḍâ
+101|Alladhîna kânat a‘yunuhum fî ghiṭâ’in ‘an dhikrî wa kânû lâ yastaṭî‘ûna sam‘â
+102|Afaḥasiba-lladhîna kafarû an yattakhidhû ‘ibâdî min dûnî awliyâ’, innâ a‘tadnâ jahannama li-l-kâfirîna nuzulâ
+103|Qul hal nunabbi’ukum bi-l-akhsarîna a‘mâlâ
+104|Alladhîna ḍalla sa‘yuhum fi-l-ḥayâti-d-dunyâ wa hum yaḥsabûna annahum yuḥsinûna ṣun‘â
+105|Ulâ’ika-lladhîna kafarû bi-âyâti rabbihim wa liqâ’ihî faḥabiṭat a‘mâluhum falâ nuqîmu lahum yawma-l-qiyâmati waznâ
+106|Dhâlika jazâ’uhum jahannamu bimâ kafarû wa-ttakhadhû âyâtî wa rusulî huzuwâ
+107|Inna-lladhîna âmanû wa ‘amilu-ṣ-ṣâliḥâti kânat lahum jannâtu-l-firdawsi nuzulâ
+108|Khâlidîna fîhâ lâ yabghûna ‘anhâ ḥiwalâ
+109|Qul law kâna-l-baḥru midâdan likalimâti rabbî lanafida-l-baḥru qabla an tanfada kalimâtu rabbî wa law ji’nâ bimithlihî madadâ
+110|Qul innamâ ana basharun mithlukum yûḥâ ilayya annamâ ilâhukum ilâhun wâḥid, faman kâna yarjû liqâ’a rabbihî falya‘mal ‘amalan ṣâliḥan wa lâ yushrik bi‘ibâdati rabbihî aḥadâ

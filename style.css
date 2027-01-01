@@ -212,3 +212,16 @@ body.fo-open{overflow:hidden}
 .kahf-text .ayah-no{color:var(--green);font-size:1em;margin:0 .12em;white-space:nowrap}
 .kahf-end{margin:22px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
 .kahf-source{text-align:center;margin-top:14px;color:var(--muted)}
+.kahf-modes{display:flex;gap:8px;max-width:640px;width:100%;margin:0 auto;padding:0 16px 10px}
+.kahf-mode{flex:1;border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:12px;height:38px;font:inherit;font-weight:700;font-size:14px}
+.kahf-mode.on{color:var(--text);border-color:var(--green-deep);background:#1f3a29}
+.kahf-lines{text-align:start;text-align-last:auto;word-spacing:normal;padding-top:0}
+.kv{padding:14px 2px 16px;border-bottom:1px solid var(--line)}
+.kv-b{padding-top:4px;text-align:center}
+.kv-b .kahf-basmala{margin-top:0}
+.kv-ar{font-family:"Amiri Quran","Geeza Pro",serif;line-height:2.1;text-align:right}
+.kv-tr,.kv-fr{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:var(--kl,17px);line-height:1.55;margin:8px 0 0;overflow-wrap:anywhere}
+.kv-tr{font-style:italic;color:#cfe2d4}
+.kv-fr{color:var(--text)}
+.kv-tr+.kv-fr{margin-top:6px;color:#dbe7dd}
+.kv-n{display:inline-block;min-width:1.9em;font-style:normal;font-weight:700;font-size:.78em;color:var(--green);margin-inline-end:.3em}

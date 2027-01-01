@@ -1,6 +1,7 @@
 Nouveautés de la version 1.5 :
 
 • Lis la sourate Al-Kahf directement dans l'app : le vendredi, touche « Lire » à côté de « Lire la sourate Al-Kahf ». Texte arabe Uthmani (lecture Hafs) vérifié verset par verset, avec les signes de pause.
+• Sous chaque verset : la phonétique pour lire même sans connaître l'alphabet arabe, et la traduction du sens en français. Tu peux afficher l'une, l'autre, les deux, ou l'arabe seul.
 • Taille du texte réglable, et l'app te propose de reprendre au verset où tu t'es arrêté.
 • À la fin, « J'ai terminé la sourate » coche la case Al-Kahf de ton vendredi.
 • La fenêtre « Choisir ma mosquée » ne bouge plus pendant que tu tapes ta recherche.
