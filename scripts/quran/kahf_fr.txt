@@ -1,113 +1,116 @@
 # Sourate Al-Kahf : traduction française indicative du sens, rédigée pour l'application Istiqama.
+# Relue verset par verset sur le texte arabe, en la comparant aux traductions de Hamidullah, Rachid Maach,
+# Montada (Islamic Foundation), à une traduction anglaise mot à mot et à celle de Mustafa Khattab.
 # Une ligne par verset (B = basmala). Les mots entre crochets sont ajoutés pour la clarté.
 B|Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.
-1|Louange à Allah qui a fait descendre le Livre sur Son serviteur, et n’y a mis aucune tortuosité.
+1|Louange à Allah qui a fait descendre le Livre sur Son serviteur, et n’y a placé aucune déviation.
 2|[Un Livre] droit, pour avertir d’un dur châtiment venant de Lui, et annoncer aux croyants qui font les bonnes œuvres qu’ils auront une belle récompense,
 3|où ils demeureront pour toujours ;
 4|et pour avertir ceux qui disent : « Allah S’est donné un enfant. »
 5|Ni eux ni leurs ancêtres n’en ont la moindre connaissance. Quelle parole grave sort de leurs bouches ! Ils ne disent que mensonge.
-6|Peut-être vas-tu te consumer de chagrin à leur suite, s’ils ne croient pas à ce récit.
+6|Peut-être vas-tu te consumer de chagrin à leur suite, s’ils ne croient pas à ce discours.
 7|Nous avons fait de ce qui est sur la terre une parure pour elle, afin d’éprouver lesquels d’entre eux agissent le mieux.
 8|Et Nous ferons certes de ce qui s’y trouve un sol nu et stérile.
-9|Penses-tu que les gens de la Caverne et d’ar-Raqîm aient été, parmi Nos signes, une chose si étonnante ?
-10|Quand les jeunes gens se réfugièrent dans la caverne, ils dirent : « Notre Seigneur, accorde-nous une miséricorde venant de Toi, et prépare-nous la droiture dans notre affaire. »
+9|Crois-tu que les gens de la Caverne et d’ar-Raqîm aient été, parmi Nos signes, une chose si étonnante ?
+10|Lorsque les jeunes gens trouvèrent refuge dans la caverne, ils dirent : « Notre Seigneur, accorde-nous une miséricorde venant de Toi, et prépare-nous la droiture dans notre affaire. »
 11|Nous avons alors scellé leurs oreilles [d’un profond sommeil] dans la caverne, durant de nombreuses années.
-12|Puis Nous les avons réveillés, afin de savoir lequel des deux groupes saurait le mieux compter la durée de leur séjour.
-13|Nous allons te raconter leur histoire en toute vérité. C’étaient des jeunes gens qui croyaient en leur Seigneur, et Nous avons accru leur guidée.
-14|Nous avons affermi leurs cœurs lorsqu’ils se levèrent et dirent : « Notre Seigneur est le Seigneur des cieux et de la terre. Jamais nous n’invoquerons de divinité en dehors de Lui, sinon nous dirions une énormité.
-15|Voilà que notre peuple a pris des divinités en dehors de Lui. Que n’apportent-ils à leur sujet une preuve évidente ! Qui donc est plus injuste que celui qui invente un mensonge contre Allah ?
-16|Puisque vous vous êtes écartés d’eux et de ce qu’ils adorent en dehors d’Allah, réfugiez-vous dans la caverne : votre Seigneur répandra sur vous de Sa miséricorde et vous facilitera dans votre affaire ce qui vous sera utile. »
-17|Tu aurais vu le soleil, à son lever, s’écarter de leur caverne vers la droite, et à son coucher, passer loin d’eux vers la gauche, tandis qu’ils se trouvaient dans un espace au creux de celle-ci. Cela fait partie des signes d’Allah. Celui qu’Allah guide est le bien-guidé, et celui qu’Il égare, tu ne lui trouveras aucun allié pour le mettre sur la bonne voie.
-18|Tu les aurais crus éveillés, alors qu’ils dormaient. Nous les tournions sur le côté droit et sur le côté gauche, et leur chien était étendu, les pattes avant allongées sur le seuil. Si tu les avais aperçus, tu leur aurais tourné le dos en fuyant, et tu aurais été rempli d’effroi devant eux.
-19|Et c’est ainsi que Nous les avons réveillés, pour qu’ils s’interrogent entre eux. L’un d’eux demanda : « Combien de temps êtes-vous restés ? » Ils répondirent : « Nous sommes restés un jour, ou une partie d’un jour. » D’autres dirent : « Votre Seigneur sait mieux combien de temps vous êtes restés. Envoyez donc l’un de vous à la ville avec cette monnaie d’argent ; qu’il regarde quelle nourriture est la plus pure et qu’il vous en rapporte de quoi manger. Qu’il agisse avec discrétion, et qu’il ne donne l’éveil à personne à votre sujet.
+12|Puis Nous les avons réveillés, pour savoir lequel des deux groupes avait compté le plus exactement le temps qu’ils étaient restés.
+13|Nous te racontons leur histoire avec vérité. Ce furent des jeunes gens qui avaient foi en leur Seigneur, et Nous avons accru leur guidée.
+14|Nous avons affermi leurs cœurs lorsqu’ils se levèrent et dirent : « Notre Seigneur est le Seigneur des cieux et de la terre ; nous n’invoquerons jamais aucun dieu hormis Lui, sinon nous dirions alors une énormité.
+15|Ceux-là, notre peuple, ont pris d’autres divinités que Lui. Pourquoi n’apportent-ils pas, à leur sujet, une preuve manifeste ? Qui est donc plus injuste que celui qui forge un mensonge contre Allah ?
+16|Maintenant que vous vous êtes éloignés d’eux et de ce qu’ils adorent hormis Allah, allez vous abriter dans la caverne : votre Seigneur étendra sur vous de Sa miséricorde et vous préparera, dans votre situation, ce qui vous sera bénéfique. »
+17|Tu aurais vu le soleil, lorsqu’il se levait, s’incliner à droite de leur caverne, et lorsqu’il se couchait, les dépasser par la gauche, tandis qu’ils se trouvaient dans un large espace à l’intérieur. Cela fait partie des signes d’Allah. Celui qu’Allah guide est bien guidé ; mais celui qu’Il égare, tu ne lui trouveras aucun protecteur qui le guide.
+18|Tu les aurais pensés en éveil, alors qu’ils étaient endormis. Nous les retournions vers la droite et vers la gauche, et leur chien était étendu, les pattes avant allongées sur le seuil. Si tu les avais vus, tu te serais détourné d’eux pour t’enfuir, et leur vue t’aurait empli de terreur.
+19|Et c’est ainsi que Nous les avons réveillés, pour qu’ils s’interrogent entre eux. L’un d’eux demanda : « Combien de temps êtes-vous restés ? » Ils répondirent : « Nous sommes restés un jour, ou une partie d’un jour. » Ils dirent [encore] : « Votre Seigneur sait mieux combien de temps vous êtes restés. Envoyez l’un d’entre vous en ville avec vos pièces d’argent que voici ; qu’il cherche quelle nourriture est la plus pure et qu’il vous en rapporte de quoi manger. Qu’il agisse avec discrétion, et qu’il ne laisse personne se douter de vous.
 20|Car s’ils vous découvraient, ils vous lapideraient, ou vous feraient revenir à leur religion, et vous ne réussiriez alors jamais. »
-21|Et c’est ainsi que Nous les avons fait découvrir, pour que [les gens] sachent que la promesse d’Allah est vérité et que l’Heure ne fait aucun doute. Tandis qu’ils se disputaient entre eux à leur sujet, certains dirent : « Élevez sur eux une construction ; leur Seigneur les connaît mieux. » Ceux qui l’emportèrent sur la question dirent : « Nous allons assurément élever sur eux un lieu de prière. »
-22|Ils diront : « Ils étaient trois, le quatrième étant leur chien. » D’autres diront : « Cinq, le sixième étant leur chien », en conjecturant sur l’inconnu. Et d’autres diront : « Sept, le huitième étant leur chien. » Dis : « Mon Seigneur connaît mieux leur nombre ; peu de gens le connaissent. » Ne discute donc à leur sujet que de ce qui est évident, et n’interroge personne à leur propos.
-23|Et ne dis jamais d’une chose : « Je la ferai demain »,
-24|sans [ajouter] : « Si Allah le veut. » Et souviens-toi de ton Seigneur lorsque tu oublies, et dis : « Puisse mon Seigneur me guider vers ce qui est encore plus proche de la droiture. »
+21|Et c’est ainsi que Nous les avons fait découvrir, pour que [les gens] sachent que la promesse d’Allah est vraie et que l’Heure ne fait aucun doute, au moment où ils se disputaient entre eux à leur sujet. Ils dirent : « Élevez sur eux une construction ; leur Seigneur les connaît mieux. » Ceux qui l’emportèrent sur la question dirent : « Nous allons assurément élever sur eux un lieu de prière. »
+22|Ils diront : « Trois, et leur chien était le quatrième. » Et ils diront : « Cinq, et leur chien était le sixième », en conjecturant sur l’inconnu. Et ils diront : « Sept, et leur chien était le huitième. » Dis : « Mon Seigneur connaît mieux leur nombre ; seuls quelques-uns le connaissent. » Ne débats donc pas à leur sujet, sinon de façon superficielle, et ne demande à aucun d’entre eux de t’éclairer à leur propos.
+23|Et ne dis jamais d’une chose : « Je ferai assurément cela demain »,
+24|sans [ajouter] : « Si Allah le veut. » Et souviens-toi de ton Seigneur lorsque tu oublies, et dis : « Puisse mon Seigneur me guider vers ce qui est plus proche de la droiture que cela. »
 25|Ils demeurèrent dans leur caverne trois cents ans, et en ajoutèrent neuf.
-26|Dis : « Allah sait mieux combien de temps ils y demeurèrent. À Lui appartient l’inconnu des cieux et de la terre. Comme Il voit et comme Il entend ! Ils n’ont en dehors de Lui aucun protecteur, et Il n’associe personne à Son jugement. »
-27|Récite ce qui t’a été révélé du Livre de ton Seigneur. Nul ne peut changer Ses paroles, et tu ne trouveras en dehors de Lui aucun refuge.
-28|Reste patiemment avec ceux qui invoquent leur Seigneur matin et soir, désirant Sa face. Que tes yeux ne se détournent pas d’eux, par désir de la parure de la vie de ce monde. Et n’obéis pas à celui dont Nous avons rendu le cœur insouciant de Notre rappel, qui suit sa passion et dont la conduite n’est qu’excès.
-29|Et dis : « La vérité vient de votre Seigneur. Que celui qui veut croie, et que celui qui veut mécroie. » Nous avons préparé pour les injustes un feu dont les parois les cerneront. S’ils implorent du secours, on les secourra avec une eau pareille à du métal en fusion, qui grillera les visages. Quelle horrible boisson, et quel mauvais lieu de repos !
-30|Quant à ceux qui croient et font les bonnes œuvres, Nous ne laissons pas se perdre la récompense de celui qui agit bien.
-31|Ceux-là auront les jardins d’Éden sous lesquels coulent les rivières. Ils y seront parés de bracelets d’or et porteront des vêtements verts de soie fine et de brocart, accoudés sur des lits ornés. Quelle excellente récompense, et quel beau lieu de repos !
-32|Propose-leur l’exemple de deux hommes : à l’un d’eux Nous avions donné deux jardins de vignes, que Nous avions entourés de palmiers, et entre lesquels Nous avions placé des cultures.
+26|Dis : « Allah connaît mieux la durée de leur séjour. C’est à Lui qu’appartient l’inconnu des cieux et de la terre. Comme Il voit et comme Il entend ! Ils n’ont en dehors de Lui aucun protecteur, et Il n’associe personne à Son jugement. »
+27|Récite ce qui t’est révélé du Livre de ton Seigneur ; personne ne peut modifier Ses paroles, et hormis Lui, tu ne trouveras nul refuge.
+28|Reste patiemment en compagnie de ceux qui invoquent leur Seigneur au matin et au soir, en recherchant Sa face. Que tes yeux ne se détournent pas d’eux, par désir de la parure de la vie de ce monde. Et n’obéis pas à quiconque suit sa passion, dont Nous avons rendu le cœur insouciant de Notre rappel, et dont la conduite n’est qu’excès.
+29|Et dis : « La vérité vient de votre Seigneur. Que celui qui veut croie, et que celui qui veut mécroie. » Nous avons préparé aux injustes un feu dont l’enceinte les entourera. S’ils implorent du secours, on les secourra avec une eau pareille à du métal en fusion, qui grillera les visages. Quelle affreuse boisson, et quel mauvais lieu de repos !
+30|Quant à ceux qui croient et font les bonnes œuvres, Nous ne ferons jamais perdre sa récompense à celui qui accomplit ses œuvres avec excellence.
+31|Ceux-là auront les jardins d’Éden, où, sous eux, coulent les rivières. On les y parera de bracelets d’or, et ils porteront des vêtements verts de fine soie et d’épais brocart, accoudés sur des lits ornés. Quelle excellente récompense, et quel beau lieu de repos !
+32|Cite-leur en exemple deux hommes. À l’un d’eux, Nous avions accordé deux jardins de vignes, bordés de palmiers, avec entre les deux des champs cultivés.
 33|Chacun des deux jardins donnait ses fruits sans rien en retrancher, et Nous avions fait jaillir entre eux une rivière.
-34|Il avait ainsi des biens abondants. Il dit alors à son compagnon, en discutant avec lui : « Je suis plus riche que toi, et plus puissant par le nombre de mes gens. »
-35|Il entra dans son jardin, injuste envers lui-même, et dit : « Je ne pense pas que ceci périsse jamais,
-36|et je ne pense pas que l’Heure viendra. Et si l’on me ramène vers mon Seigneur, je trouverai certainement un meilleur lieu de retour que celui-ci. »
-37|Son compagnon lui répondit, en discutant avec lui : « Renierais-tu Celui qui t’a créé de terre, puis d’une goutte de sperme, puis t’a façonné en homme ?
-38|Quant à moi, c’est Lui, Allah, mon Seigneur, et je n’associe personne à mon Seigneur.
-39|En entrant dans ton jardin, que n’as-tu dit : “Mâ shâ’a-llâh (ce qu’Allah veut [se réalise]), il n’y a de force que par Allah” ? Si tu vois que j’ai moins que toi en biens et en enfants,
+34|Il possédait ainsi des fruits [et des biens]. Il dit alors à son compagnon, en discutant avec lui : « J’ai plus de richesses que toi, et je suis plus fort par mes hommes. »
+35|Il pénétra dans son jardin en se faisant tort à lui-même, et déclara : « Je ne crois pas que ceci disparaisse un jour,
+36|et je ne crois pas que l’Heure arrivera. Et même si je suis ramené à mon Seigneur, j’y trouverai sûrement un lieu de retour meilleur que celui-ci. »
+37|Son compagnon lui répondit, en discutant avec lui : « Renierais-tu Celui qui t’a créé de poussière, puis d’une goutte de sperme, et qui ensuite t’a donné forme d’homme ?
+38|Mais moi, c’est Lui, Allah, qui est mon Seigneur, et je ne donne aucun associé à mon Seigneur.
+39|Pourquoi, lorsque tu es entré dans ton jardin, n’as-tu pas dit : “Mâ shâ’a-llâh (c’est ce qu’Allah a voulu), il n’y a de force que par Allah” ? Si tu constates que j’ai moins que toi en biens et en enfants,
 40|il se peut que mon Seigneur me donne mieux que ton jardin, qu’Il envoie sur celui-ci un fléau du ciel, et qu’il devienne un sol nu et glissant,
 41|ou que son eau s’enfonce dans la terre, et tu ne pourras plus la retrouver. »
 42|Et ses fruits furent anéantis. Il se mit à se tordre les mains de regret pour ce qu’il y avait dépensé, tandis que le jardin s’était effondré sur ses treilles. Il disait : « Hélas ! Si seulement je n’avais associé personne à mon Seigneur ! »
-43|Il n’eut aucun groupe pour le secourir en dehors d’Allah, et il ne put se secourir lui-même.
-44|En pareil cas, la protection appartient à Allah, le Vrai. Il est le meilleur pour récompenser, et le meilleur quant à l’issue finale.
+43|Nul clan ne fut là pour le secourir en dehors d’Allah, et il fut incapable de se défendre.
+44|Là, la protection revient à Allah, le Vrai. Il est le meilleur pour récompenser, et le meilleur quant à l’issue finale.
 45|Propose-leur l’exemple de la vie de ce monde : elle est comme une eau que Nous faisons descendre du ciel ; les plantes de la terre s’en imprègnent, puis deviennent des brindilles sèches que les vents dispersent. Et Allah est capable de toute chose.
 46|Les biens et les enfants sont la parure de la vie de ce monde. Mais les bonnes œuvres qui demeurent sont meilleures auprès de ton Seigneur, en récompense comme en espérance.
-47|Le jour où Nous ferons marcher les montagnes, tu verras la terre mise à nu, et Nous les rassemblerons sans en oublier un seul.
-48|Ils seront présentés en rangs devant ton Seigneur : « Vous voici venus à Nous tels que Nous vous avions créés la première fois. Pourtant, vous prétendiez que Nous ne vous fixerions jamais de rendez-vous. »
-49|Le Livre sera posé, et tu verras les criminels effrayés de ce qu’il contient. Ils diront : « Malheur à nous ! Qu’a donc ce livre à ne laisser ni petite ni grande [action] sans l’avoir comptée ? » Ils trouveront présent tout ce qu’ils ont fait. Et ton Seigneur ne fait de tort à personne.
-50|Et lorsque Nous dîmes aux anges : « Prosternez-vous devant Adam », ils se prosternèrent, excepté Iblîs : il était du nombre des djinns, et il se rebella contre l’ordre de son Seigneur. Allez-vous le prendre, lui et sa descendance, pour alliés en dehors de Moi, alors qu’ils sont vos ennemis ? Quel mauvais échange pour les injustes !
-51|Je ne les ai pas pris à témoin de la création des cieux et de la terre, ni de leur propre création, et Je n’ai pas pris pour soutiens ceux qui égarent.
-52|Et le jour où Il dira : « Appelez ceux que vous prétendiez être Mes associés », ils les appelleront, mais ceux-ci ne leur répondront pas, et Nous placerons entre eux un lieu de perdition.
+47|Le jour où Nous mettrons les montagnes en mouvement, tu verras la terre mise à nu, et Nous les rassemblerons sans en laisser aucun.
+48|Ils seront exposés devant ton Seigneur, alignés en rangs : « Vous voilà revenus à Nous comme Nous vous avons créés une première fois, alors que vous prétendiez que Nous ne vous donnerions aucun rendez-vous ! »
+49|Le Livre sera posé, et tu verras les criminels effrayés de ce qu’il contient. Ils diront : « Malheur à nous ! Pourquoi ce livre ne laisse-t-il de côté ni petite ni grande [action], sans l’avoir recensée ? » Ils trouveront présent tout ce qu’ils ont fait. Ton Seigneur n’est injuste envers personne.
+50|Et [rappelle-toi] quand Nous avons dit aux anges : « Prosternez-vous devant Adam. » Ils se prosternèrent, sauf Iblîs : il était du nombre des djinns, et il se rebella contre l’ordre de son Seigneur. Le prendrez-vous donc, avec sa descendance, comme alliés à Ma place, alors qu’ils sont pour vous des ennemis ? Quel triste substitut pour les injustes !
+51|Je ne les ai rendus témoins ni de la création des cieux et de la terre, ni de leur propre création, et Je n’allais pas prendre pour aides ceux qui égarent.
+52|Et le jour où Il dira : « Appelez ceux que vous disiez être Mes associés ! », ils lanceront leur appel, sans obtenir de réponse, et Nous mettrons entre eux un gouffre de perdition.
 53|Les criminels verront le Feu ; ils comprendront qu’ils vont y tomber, et ils ne trouveront aucun moyen d’y échapper.
-54|Nous avons certes exposé aux gens, dans ce Coran, toutes sortes d’exemples. Mais l’homme est, plus que tout, enclin à la dispute.
+54|Dans ce Coran, Nous avons présenté aux gens, de multiples façons, toutes sortes d’exemples. Mais l’homme est, plus que tout, enclin à la dispute.
 55|Qu’est-ce qui a empêché les gens de croire quand la guidée leur est parvenue, et de demander pardon à leur Seigneur, sinon [l’attente] de subir le sort des peuples anciens, ou de voir le châtiment venir à eux face à face ?
-56|Nous n’envoyons les messagers que pour annoncer la bonne nouvelle et pour avertir. Mais ceux qui mécroient disputent avec de faux arguments pour réfuter la vérité, et ils prennent en moquerie Mes signes et ce dont on les avertit.
-57|Qui est plus injuste que celui à qui l’on rappelle les signes de son Seigneur et qui s’en détourne, oubliant ce que ses mains ont accompli ? Nous avons placé des voiles sur leurs cœurs, pour qu’ils ne le comprennent pas, et une surdité dans leurs oreilles. Même si tu les appelles à la guidée, ils ne se laisseront alors jamais guider.
-58|Ton Seigneur est le Pardonneur, le Détenteur de la miséricorde. S’Il voulait les saisir pour ce qu’ils ont acquis, Il hâterait pour eux le châtiment. Mais ils ont un rendez-vous auquel ils ne trouveront aucune échappatoire.
-59|Ces cités, Nous les avons fait périr lorsqu’elles furent injustes, et Nous avions fixé un terme à leur destruction.
-60|Et lorsque Moïse dit à son jeune serviteur : « Je ne cesserai pas [d’avancer] avant d’avoir atteint le confluent des deux mers, dussé-je marcher de longues années. »
+56|Nous n’envoyons les messagers qu’en annonciateurs de bonne nouvelle et en avertisseurs. Mais ceux qui mécroient disputent avec de faux arguments pour réfuter la vérité, et ils prennent en moquerie Mes signes et ce dont on les avertit.
+57|Et qui est plus injuste que l’homme à qui les signes de son Seigneur sont rappelés, mais qui s’en détourne, oubliant les actes que ses mains ont accomplis ? Nous avons couvert leurs cœurs de voiles qui les empêchent de le comprendre, et mis dans leurs oreilles une surdité. Même si tu les appelles à la guidée, ils ne se laisseront alors jamais guider.
+58|Ton Seigneur est Celui qui pardonne, le Maître de la miséricorde. S’Il les punissait pour ce qu’ils ont commis, Il aurait précipité leur châtiment. Mais ils ont un rendez-vous auquel ils ne trouveront aucune échappatoire.
+59|Et ces cités, Nous les avons fait périr lorsque [leurs habitants] commirent l’injustice, et Nous avions fixé un terme à leur destruction.
+60|Et lorsque Moïse dit à son jeune serviteur : « Je ne m’arrêterai pas avant d’atteindre le confluent des deux mers, ou avant d’avoir marché de longues années. »
 61|Lorsqu’ils eurent atteint leur confluent, ils oublièrent leur poisson, qui prit son chemin dans la mer, comme par un tunnel.
-62|Lorsqu’ils eurent dépassé [cet endroit], [Moïse] dit à son jeune serviteur : « Apporte-nous notre repas ; nous avons vraiment rencontré de la fatigue au cours de ce voyage. »
-63|Il répondit : « Vois-tu ? Quand nous nous sommes abrités près du rocher, j’ai oublié le poisson — seul Satan m’a fait oublier de te le rappeler — et il a pris son chemin dans la mer, d’une manière étonnante. »
+62|Lorsqu’ils eurent dépassé [cet endroit], [Moïse] dit à son jeune serviteur : « Donne-nous notre repas : ce voyage nous a vraiment causé de la fatigue. »
+63|Il répondit : « Vois-tu, lorsque nous nous sommes réfugiés près du rocher, j’ai oublié le poisson (c’est Satan, lui seul, qui m’a fait oublier d’en parler), et il a pris son chemin dans la mer, de façon étonnante. »
 64|[Moïse] dit : « Voilà ce que nous cherchions. » Et ils revinrent sur leurs pas, en suivant leurs traces.
-65|Ils trouvèrent l’un de Nos serviteurs, à qui Nous avions accordé une miséricorde venant de Nous, et à qui Nous avions enseigné une science venant de Nous.
+65|Ils trouvèrent alors un serviteur parmi Nos serviteurs, à qui Nous avions donné une miséricorde de Notre part et appris une science venant de Nous.
 66|Moïse lui dit : « Puis-je te suivre, pour que tu m’enseignes une part de la droiture qui t’a été enseignée ? »
-67|Il répondit : « Tu ne pourras pas être patient avec moi.
+67|Il répondit : « Tu ne pourras certainement pas être patient avec moi.
 68|Et comment serais-tu patient face à ce que ta connaissance n’embrasse pas ? »
-69|[Moïse] dit : « Tu me trouveras patient, si Allah le veut, et je ne désobéirai à aucun de tes ordres. »
-70|Il dit : « Si tu me suis, ne m’interroge sur rien tant que je ne t’en aurai pas moi-même parlé. »
-71|Ils partirent alors. Lorsqu’ils furent montés dans le bateau, il y fit une brèche. [Moïse] dit : « L’as-tu percé pour noyer ses passagers ? Tu as commis une chose grave ! »
-72|Il répondit : « Ne t’avais-je pas dit que tu ne pourrais pas être patient avec moi ? »
-73|[Moïse] dit : « Ne m’en veux pas pour mon oubli, et ne m’impose pas de difficulté dans mon affaire. »
-74|Ils repartirent. Lorsqu’ils eurent rencontré un jeune garçon, il le tua. [Moïse] dit : « As-tu tué une âme pure, qui n’avait tué personne ? Tu as commis une chose blâmable ! »
-75|Il répondit : « Ne t’avais-je pas dit que tu ne pourrais pas être patient avec moi ? »
-76|[Moïse] dit : « Si, après cela, je t’interroge encore sur quoi que ce soit, ne me garde plus en ta compagnie. Tu auras alors reçu de ma part une excuse suffisante. »
-77|Ils repartirent. Arrivés chez les habitants d’une cité, ils leur demandèrent à manger, mais ceux-ci refusèrent de leur accorder l’hospitalité. Ils y trouvèrent un mur sur le point de s’écrouler, et il le redressa. [Moïse] dit : « Si tu l’avais voulu, tu aurais pu réclamer pour cela un salaire. »
-78|Il répondit : « Voici venue la séparation entre toi et moi. Je vais t’apprendre l’interprétation de ce que tu n’as pas pu supporter avec patience.
-79|Quant au bateau, il appartenait à des pauvres qui travaillaient en mer. J’ai voulu l’endommager, car il y avait derrière eux un roi qui s’emparait de force de tout bateau.
-80|Quant au garçon, ses parents étaient croyants, et nous avons craint qu’il ne leur impose la rébellion et la mécréance.
+69|[Moïse] dit : « Si Allah le veut, tu me trouveras patient, et je ne te désobéirai en rien. »
+70|Il dit : « Alors, si tu me suis, ne me pose aucune question sur quoi que ce soit, jusqu’à ce que je t’en parle moi-même. »
+71|Ils se mirent en route, et lorsqu’ils eurent embarqué sur le bateau, il le troua. [Moïse] dit : « L’as-tu troué pour en noyer les passagers ? Tu as fait là une chose grave ! »
+72|Il répondit : « N’avais-je pas dit que tu ne pourrais pas être patient avec moi ? »
+73|[Moïse] dit : « Ne me reproche pas ce que j’ai oublié, et ne me rends pas les choses trop difficiles. »
+74|Ils repartirent, et lorsqu’ils rencontrèrent un jeune garçon, il le tua. [Moïse] dit : « As-tu tué une âme pure, qui n’avait tué personne ? Tu as fait là une chose abominable ! »
+75|Il répondit : « Ne te l’avais-je pas dit, à toi, que tu ne pourrais pas être patient avec moi ? »
+76|[Moïse] dit : « Si je te questionne encore sur quoi que ce soit après ceci, ne me garde plus avec toi : tu auras reçu de moi une excuse suffisante. »
+77|Ils repartirent. Arrivés chez les habitants d’une cité, ils leur demandèrent à manger, mais ceux-ci refusèrent de les recevoir comme hôtes. Ils y trouvèrent un mur qui menaçait de s’effondrer, et il le remit d’aplomb. [Moïse] dit : « Si tu l’avais voulu, tu aurais pu en obtenir un salaire. »
+78|Il répondit : « Voici venue la séparation entre toi et moi. Je vais t’expliquer le sens de ce que tu n’as pas su supporter patiemment.
+79|Le bateau appartenait à des pauvres qui travaillaient en mer. J’ai voulu l’abîmer, car un roi, derrière eux, confisquait de force tout bateau.
+80|Le garçon avait des parents croyants, et nous avons craint qu’il ne les écrase sous sa rébellion et sa mécréance.
 81|Nous avons donc voulu que leur Seigneur leur donne en échange [un enfant] meilleur que lui en pureté, et plus proche par l’affection.
-82|Quant au mur, il appartenait à deux jeunes orphelins de la ville, et il y avait dessous un trésor qui leur revenait. Leur père était un homme vertueux. Ton Seigneur a donc voulu qu’ils atteignent leur maturité et qu’ils extraient eux-mêmes leur trésor, par une miséricorde de ton Seigneur. Je ne l’ai pas fait de ma propre initiative. Voilà l’interprétation de ce que tu n’as pas pu supporter avec patience. »
-83|Ils t’interrogent au sujet de Dhû-l-Qarnayn. Dis : « Je vais vous réciter à son sujet un récit. »
-84|Nous avons affermi son pouvoir sur la terre, et Nous lui avons donné les moyens d’atteindre toute chose.
-85|Il suivit donc une voie.
-86|Lorsqu’il eut atteint le couchant du soleil, il le vit se coucher dans une source boueuse, et trouva auprès d’elle un peuple. Nous dîmes : « Ô Dhû-l-Qarnayn ! Ou bien tu les châties, ou bien tu les traites avec bonté. »
-87|Il dit : « Celui qui est injuste, nous le châtierons ; puis il sera ramené vers son Seigneur, qui le châtiera d’un châtiment terrible.
-88|Et celui qui croit et fait le bien aura en récompense ce qu’il y a de plus beau, et nous ne lui donnerons que des ordres faciles. »
-89|Puis il suivit une [autre] voie.
-90|Lorsqu’il eut atteint le levant du soleil, il le vit se lever sur un peuple à qui Nous n’avions donné aucun abri contre lui.
-91|Il en fut ainsi, et Nous embrassions de Notre connaissance tout ce qu’il détenait.
-92|Puis il suivit une [autre] voie.
+82|Le mur, lui, était à deux orphelins, des garçons de la ville ; sous ce mur se trouvait un trésor qui leur revenait, et leur père était un homme vertueux. Aussi ton Seigneur a-t-il voulu qu’ils parviennent à l’âge adulte et sortent leur trésor, par une miséricorde de ton Seigneur. Je n’ai pas agi de moi-même. Voilà le sens de ce que tu n’as pas su supporter patiemment. »
+83|Ils t’interrogent au sujet de Dhû-l-Qarnayn. Dis : « Je vais vous réciter quelque chose à son sujet. »
+84|Nous l’avons solidement établi sur la terre, et Nous lui avons donné les moyens d’atteindre toute chose.
+85|Il suivit alors un chemin.
+86|Quand il parvint au couchant du soleil, il le vit se coucher dans une source boueuse, et il trouva là un peuple. Nous dîmes : « Ô Dhû-l-Qarnayn ! Ou bien tu les châties, ou bien tu les traites avec bonté. »
+87|Il dit : « Celui qui est injuste, nous le punirons ; puis il sera ramené à son Seigneur, qui lui infligera un châtiment effroyable.
+88|Et celui qui croit et fait le bien aura en récompense ce qu’il y a de plus beau, et nous lui adresserons, de notre part, des ordres aisés. »
+89|Puis il suivit un [autre] chemin.
+90|Quand il parvint au levant du soleil, il le vit se lever sur un peuple auquel Nous n’avions donné aucune protection contre lui.
+91|C’est ainsi. Et Notre connaissance englobait tout ce qui était auprès de lui.
+92|Puis il suivit un [autre] chemin.
 93|Lorsqu’il eut atteint [un lieu] entre les deux barrières [de montagnes], il trouva devant elles un peuple qui ne comprenait presque aucune parole.
 94|Ils dirent : « Ô Dhû-l-Qarnayn ! Gog et Magog sèment le désordre sur la terre. Pouvons-nous te verser un tribut, pour que tu élèves une barrière entre nous et eux ? »
 95|Il dit : « Le pouvoir que mon Seigneur m’a donné vaut mieux. Aidez-moi donc par votre force, et j’élèverai un rempart entre vous et eux.
-96|Apportez-moi des blocs de fer. » Puis, quand il eut comblé l’espace entre les deux flancs [de montagnes], il dit : « Soufflez ! » Et quand il l’eut rendu incandescent, il dit : « Apportez-moi du cuivre fondu, que je le verse dessus. »
+96|Apportez-moi des blocs de fer. » Puis, quand il eut mis à niveau l’intervalle entre les deux versants, il dit : « Soufflez ! » Et quand il l’eut rendu incandescent, il dit : « Apportez-moi du cuivre en fusion : je le verserai dessus. »
 97|Ainsi, ils ne purent ni l’escalader, ni y percer une brèche.
-98|Il dit : « C’est une miséricorde de mon Seigneur. Mais lorsque la promesse de mon Seigneur viendra, Il le rasera au sol. Et la promesse de mon Seigneur est vérité. »
-99|Ce jour-là, Nous les laisserons déferler les uns sur les autres comme des vagues. On soufflera dans la Trompe, et Nous les rassemblerons tous ensemble.
+98|Il dit : « C’est une miséricorde de mon Seigneur. Quand viendra la promesse de mon Seigneur, Il le réduira à plat. Et la promesse de mon Seigneur est toujours vraie. »
+99|Ce jour-là, Nous les laisserons se heurter les uns aux autres comme des vagues ; puis on soufflera dans la Trompe, et Nous les réunirons tous.
 100|Ce jour-là, Nous exposerons l’Enfer aux mécréants, bien en vue,
 101|eux dont les yeux étaient voilés à Mon rappel, et qui ne pouvaient pas entendre.
 102|Ceux qui mécroient pensent-ils pouvoir prendre Mes serviteurs pour protecteurs en dehors de Moi ? Nous avons préparé l’Enfer pour accueillir les mécréants.
 103|Dis : « Voulez-vous que Nous vous fassions connaître ceux qui perdent le plus par leurs œuvres ?
-104|Ce sont ceux dont l’effort s’est égaré dans la vie de ce monde, alors qu’ils pensaient bien faire.
-105|Ce sont ceux qui ont renié les signes de leur Seigneur et la rencontre avec Lui. Leurs œuvres sont donc vaines, et Nous ne leur accorderons aucun poids le Jour de la Résurrection.
+104|Ce sont ceux dont les efforts se sont perdus dans la vie d’ici-bas, tandis qu’ils croyaient accomplir de belles œuvres. »
+105|Ceux-là ont renié les signes de leur Seigneur et Sa rencontre : leurs œuvres sont donc annulées, et le Jour de la Résurrection, Nous ne leur donnerons aucun poids.
 106|Voilà leur rétribution : l’Enfer, pour avoir mécru et pris en moquerie Mes signes et Mes messagers.
 107|Quant à ceux qui croient et font les bonnes œuvres, ils auront pour accueil les jardins du Firdaws,
-108|où ils demeureront éternellement, sans désirer aucun changement.
-109|Dis : « Si la mer était une encre pour [écrire] les paroles de mon Seigneur, la mer s’épuiserait avant que ne s’épuisent les paroles de mon Seigneur, même si Nous apportions encore une autre mer semblable. »
-110|Dis : « Je ne suis qu’un homme comme vous. Il m’est révélé que votre Dieu est un Dieu unique. Que celui qui espère rencontrer son Seigneur accomplisse de bonnes œuvres, et qu’il n’associe personne dans l’adoration de son Seigneur. »
+108|où ils resteront pour toujours, sans jamais souhaiter changer de demeure.
+109|Dis : « Si la mer servait d’encre aux paroles de mon Seigneur, elle serait épuisée avant que les paroles de mon Seigneur ne le soient, même si Nous y ajoutions une autre mer pareille. »
+110|Dis : « Je ne suis qu’un homme comme vous. Il me vient par révélation que votre Dieu est un Dieu unique. Que celui qui espère rencontrer son Seigneur fasse des œuvres vertueuses, et qu’il n’associe personne dans l’adoration de son Seigneur. »
+
