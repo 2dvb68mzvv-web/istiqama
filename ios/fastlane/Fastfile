@@ -114,6 +114,21 @@ platform :ios do
       end
       app.get_app_store_versions(limit: 3).each { |v| UI.important("Après retrait : #{v.version_string} #{v.app_store_state}") }
     end
+    # Attendre qu'Apple ait fini de traiter le build (quelques minutes après l'envoi sur TestFlight)
+    begin
+      45.times do
+        b = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: version, build_number: build).first
+        state = b&.processing_state
+        break if state == "VALID"
+        UI.user_error!("Build #{version} (#{build}) refusé par Apple : #{state}") if %w[FAILED INVALID].include?(state)
+        UI.message("Build #{version} (#{build}) : #{state || 'pas encore visible'}, nouvelle vérification dans 20 s…")
+        sleep(20)
+      end
+    rescue FastlaneCore::Interface::FastlaneError
+      raise
+    rescue StandardError => e
+      UI.important("Vérification du traitement impossible (#{e.message}) : on continue.")
+    end
     notes_dir = File.join(ENV.fetch("RUNNER_TEMP"), "release-metadata", "fr-FR")
     FileUtils.mkdir_p(notes_dir)
     FileUtils.cp(File.expand_path("metadata/fr-FR/release_notes.txt", __dir__), notes_dir)
@@ -138,7 +153,10 @@ platform :ios do
       submission_information: {
         add_id_info_uses_idfa: false,
         export_compliance_uses_encryption: false,
-        content_rights_contains_third_party_content: false,
+        # Contenu de tiers utilisé avec les droits nécessaires : texte Tanzil (CC BY), traduction Hamidullah
+        # (republication autorisée par QuranEnc), police Amiri Quran (OFL), horaires publiés par les mosquées.
+        content_rights_contains_third_party_content: true,
+        content_rights_has_rights: true,
       },
     )
   end
