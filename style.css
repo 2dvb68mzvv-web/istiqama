@@ -224,4 +224,6 @@ body.fo-open{overflow:hidden}
 .kv-tr{font-style:italic;color:#cfe2d4}
 .kv-fr{color:var(--text)}
 .kv-tr+.kv-fr{margin-top:6px;color:#dbe7dd}
+.kv-sup{font-size:.7em;color:var(--muted);margin-left:1px}
+.kv-note{display:block;margin-top:6px;padding-left:10px;border-left:2px solid var(--line);font-size:.82em;line-height:1.45;color:var(--muted)}
 .kv-n{display:inline-block;min-width:1.9em;font-style:normal;font-weight:700;font-size:.78em;color:var(--green);margin-inline-end:.3em}

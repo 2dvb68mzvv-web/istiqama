@@ -3,9 +3,9 @@
 # de Javad Razavian, tex/qurantext-uthmani.def), sans modification.
 # Vérifications : (1) Tanzil Uthmani sans signes de pause (paquet npm « quran » 0.0.9, base SQLite) ;
 #                 (2) texte Uthmani du Complexe du Roi Fahd (QuranEnc, paquet npm « quran-json » 3.1.2).
-# Phonétique (kahf_tr.txt, générée par translit.py) et traduction indicative (kahf_fr.txt, rédigée pour l'app)
-# sont ajoutées verset par verset.
-# Usage : python3 scripts/quran/build_kahf.py JQ_DEF QURAN_DB QURANJSON_18 [KAHF_TR KAHF_FR] > kahf.js
+# Phonétique (kahf_tr.txt, générée par translit.py) et traduction de Hamidullah (kahf_fr_hamidullah.txt,
+# QuranEnc v1.0.5, reproduite sans modification) sont ajoutées verset par verset.
+# Usage : python3 scripts/quran/build_kahf.py JQ_DEF QURAN_DB QURANJSON_18 [KAHF_TR KAHF_FR_HAMIDULLAH] > kahf.js
 import json, re, sqlite3, sys
 jq_def, qdb, qj18 = sys.argv[1:4]
 extra = sys.argv[4:6]
@@ -54,13 +54,29 @@ def lines(path):
         d[k] = t
     assert sorted(d) == sorted(['B'] + [str(i) for i in range(1, 111)]), f'{path} : il faut B et 1 à 110'
     return d['B'], [d[str(i)] for i in range(1, 111)]
+def hamidullah(path):
+    tr, notes = {}, {}
+    for l in open(path, encoding='utf-8'):
+        l = l.rstrip('\n')
+        if not l or l.startswith('#'): continue
+        k, _, t = l.partition('|')
+        d = notes if k.endswith('#') else tr
+        k = k.rstrip('#')
+        assert k not in d and t, f'{path} : ligne {k} incorrecte'
+        d[k] = t
+    assert sorted(tr) == sorted(str(i) for i in range(1, 111)), f'{path} : il faut les versets 1 à 110'
+    for k, t in tr.items():
+        assert bool(re.search(r'\[\d+\]', t)) == (k in notes), f'{path} : note du verset {k}'
+    return [tr[str(i)] for i in range(1, 111)], {int(k): v for k, v in notes.items()}
 if extra:
-    tr_b, tr = lines(extra[0]); fr_b, fr = lines(extra[1])
+    tr_b, tr = lines(extra[0])
+    fr, notes = hamidullah(extra[1])
+    fr_b = 'Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.'
     assert all(re.fullmatch(r"[A-Za-zâîûÂÎÛḤḥṢṣḌḍṬṭẒẓ‘’ ,\-]+", t) for t in tr + [tr_b]), 'phonétique : caractère inattendu'
     assert not any(re.search('[\u0600-\u06FF]', t) for t in fr + [fr_b]), 'traduction : arabe inattendu'
-    out.update({'trBasmala': tr_b, 'tr': tr, 'tradBasmala': fr_b, 'trad': fr,
+    out.update({'trBasmala': tr_b, 'tr': tr, 'tradBasmala': fr_b, 'trad': fr, 'tradNotes': notes,
                 'trSource': 'Phonétique établie pour Istiqama à partir du texte Tanzil (pause marquée aux signes ۖ ۗ ۚ et en fin de verset)',
-                'tradSource': 'Traduction indicative du sens, rédigée pour Istiqama'})
+                'tradSource': 'Traduction de Muhammad Hamidullah, révisée sous la supervision du Centre Rowwad de traduction – QuranEnc.com, version 1.0.5'})
 sys.stdout.write('/* Sourate Al-Kahf (18), texte Uthmani du projet Tanzil (tanzil.net), reproduit sans modification.\n'
                  '   Généré et vérifié par scripts/quran/build_kahf.py : ne pas modifier à la main. */\n'
                  'window.ISTIQAMA_KAHF=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
