@@ -227,3 +227,12 @@ body.fo-open{overflow:hidden}
 .kv-sup{font-size:.7em;color:var(--muted);margin-left:1px}
 .kv-note{display:block;margin-top:6px;padding-left:10px;border-left:2px solid var(--line);font-size:.82em;line-height:1.45;color:var(--muted)}
 .kv-n{display:inline-block;min-width:1.9em;font-style:normal;font-weight:700;font-size:.78em;color:var(--green);margin-inline-end:.3em}
+
+/* Jours de jeûne à rattraper (1.5) */
+.qada-main{display:flex;align-items:center;justify-content:center;gap:22px;margin:14px 0 10px}
+.qada-count{text-align:center;min-width:96px}
+.qada-count .big-number{font-size:44px;line-height:1.05}
+.qada-step{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--text);display:grid;place-items:center;padding:0}
+.qada-step:disabled{opacity:.35}
+.qada-card .btn.block{margin-top:12px}
+.qada-home{width:100%;margin:0 0 14px}

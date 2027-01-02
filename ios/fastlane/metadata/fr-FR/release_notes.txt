@@ -4,6 +4,7 @@ Nouveautés de la version 1.5 :
 • Sous chaque verset : la phonétique pour lire même sans connaître l'alphabet arabe, et la traduction française de Muhammad Hamidullah (QuranEnc). Tu peux afficher l'une, l'autre, les deux, ou l'arabe seul.
 • Taille du texte réglable, et l'app te propose de reprendre au verset où tu t'es arrêté.
 • À la fin, « J'ai terminé la sourate » coche la case Al-Kahf de ton vendredi.
+• Nouveau : les jours de jeûne à rattraper. À activer dans Réglages, pour les sœurs (règles, lochies) ou pour tout jour de Ramadan manqué : le nombre de jours qu'il te reste, le temps avant le prochain Ramadan et un rythme conseillé.
 • La fenêtre « Choisir ma mosquée » ne bouge plus pendant que tu tapes ta recherche.
 • L'heure du lever du soleil (Chourouq) de ta mosquée s'affiche dans l'onglet Religion.
 
